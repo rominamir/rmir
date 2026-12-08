@@ -8,7 +8,7 @@
 <style>
   .news-timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
   .news-entry{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
-  .news-entry time{align-self:start;justify-self:start;padding:.35rem .65rem;border-radius:.25rem;background:var(--cobalt-tint);color:var(--cobalt)}
+  .news-entry :is(time,.news-tag){align-self:start;justify-self:start;padding:.35rem .65rem;border-radius:.25rem;background:var(--cobalt-tint);color:var(--cobalt)}
   .news-entry h3{font-size:clamp(1.35rem,3vw,2rem);line-height:1.1;letter-spacing:-.035em}
   .news-entry h3 a{text-decoration-color:transparent}
   .news-entry h3 a:is(:hover,:focus-visible){text-decoration-color:currentColor}
@@ -37,6 +37,20 @@
   <section class="research-section" id="news">
     <h2>Selected news</h2>
     <ol class="news-timeline">
+      <li class="news-entry">
+        <span class="label news-tag">Design</span>
+        <div>
+          <h3>IROS logo design win</h3>
+          <p>Won the logo design competition for the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS).</p>
+        </div>
+      </li>
+      <li class="news-entry">
+        <time class="label" datetime="2026-09">September 2026</time>
+        <div>
+          <h3><a href="https://posit.co/blog/2026-posit-impact-awards">Posit Impact Award</a></h3>
+          <p>Received a 2026 Posit Impact Award with Amanda Perez for building a platform that streamlines the review of health insurance provider disputes.</p>
+        </div>
+      </li>
       <li class="news-entry">
         <time class="label" datetime="2026-07">July 2026</time>
         <div>
