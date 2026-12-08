@@ -1,0 +1,41 @@
+:root{color:#25271e;background:#f4f0e7;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+.front{width:min(90%,78rem);margin:auto;padding:clamp(3rem,7vw,6rem) 0 5rem}
+.masthead{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;padding-bottom:clamp(1.5rem,4vw,3rem)}
+.masthead h1,.door h2{font-family:Georgia,serif;font-weight:400;line-height:.9;letter-spacing:-.075em;margin:0}
+.masthead h1{font-size:clamp(4.2rem,13vw,11.8rem)}
+.masthead em{font-weight:400;color:#9c462f}
+.masthead p{margin:0 .2rem .2rem 0;font-size:.79rem;letter-spacing:.13em;text-transform:uppercase}
+.doors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+.door{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;overflow:hidden;min-height:clamp(22rem,39vw,33rem);padding:clamp(1.5rem,3.5vw,3rem);color:#f7f2e6;text-decoration:none}
+.door:focus-visible{outline:3px solid #963f28;outline-offset:4px}
+.door-research{background:#203d37}
+.door-creative{background:#973f2c}
+.door::after{content:"";position:absolute;z-index:-1;inset:38% 0 0;background:linear-gradient(0deg,var(--shade),transparent)}
+.door-research{--shade:#152b25}
+.door-creative{--shade:#702818}
+.door-copy{position:relative}
+.door h2{font-size:clamp(2.6rem,6vw,6rem)}
+.door p{font-size:clamp(.9rem,1.45vw,1.08rem);margin:1rem 0 0;line-height:1.45}
+.door-arrow{position:absolute;top:1.2rem;right:1.2rem;display:grid;place-items:center;width:2.85rem;aspect-ratio:1;border:1px solid #fff8;border-radius:50%;font-size:1.45rem;transition:background .25s,color .25s,transform .35s}
+.door:is(:hover,:focus-visible) .door-arrow{background:#f7f2e6;color:#25271e;transform:translate(.15rem,-.15rem)}
+.door-art{position:absolute;inset:0;z-index:-2;transition:transform .6s cubic-bezier(.2,.75,.3,1);pointer-events:none}
+.door:is(:hover,:focus-visible) .door-art{transform:scale(1.09) rotate(-3deg)}
+.door-art i{position:absolute;display:block}
+.door-research .door-art{background:radial-gradient(ellipse at 62% 20%,#567d65,transparent 75%),linear-gradient(150deg,#213d37,#2e5447)}
+.door-research .door-art i{width:69%;aspect-ratio:1;left:calc(11% + var(--n)*6%);top:calc(-26% + var(--n)*8%);border:1px solid #e2eac47a;border-radius:50%;transform:rotate(-27deg) scaleY(.63);box-shadow:inset 0 0 1.4rem #b4cea617}
+.door-creative .door-art{background:radial-gradient(ellipse at 63% 16%,#e4a56c,transparent 72%),#9c442d}
+.door-creative .door-art i{width:68%;height:68%;left:calc(17% + var(--n)*7%);top:calc(-26% + var(--n)*6%);border-radius:47% 53% 71% 29%;background:#ffd69a22;border:1px solid #ffd6a191;transform:rotate(calc(-32deg + var(--n)*9deg))}
+.door-art i:nth-child(1){--n:0}
+.door-art i:nth-child(2){--n:1}
+.door-art i:nth-child(3){--n:2}
+.door-art i:nth-child(4){--n:3}
+.door-art i:nth-child(5){--n:4}
+@media(max-width:640px){
+  .masthead{display:block}
+  .masthead p{margin:1rem 0 0}
+  .doors{grid-template-columns:1fr}
+  .door{min-height:17rem}
+}
+@media(prefers-reduced-motion:reduce){.door-arrow,.door-art{transition:none}}
