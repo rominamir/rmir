@@ -149,7 +149,7 @@ function start() {
       uniform mat3 rotation;
       uniform vec2 scale;
 
-      uniform float scatter, dotSize;
+      uniform float scatter, impact, dotSize;
       varying mediump vec3 n;
       varying mediump float sparkle, opacity;
       float vertexRandom(vec3 seed) {
@@ -186,7 +186,13 @@ function start() {
             }
           }
         }
-        vec3 q=rotation*scattered;
+        // The impact travels from the center seam out through the other half.
+        float arrival = .13 + .33 * abs(position.x) + .11 * abs(position.z);
+        float wave = smoothstep(arrival, arrival + .16, impact)
+          * (1. - smoothstep(arrival + .21, arrival + .46, impact));
+        vec3 recoil = vec3(sign(position.x) * (.19 + .15 * speed),
+          position.y * .17, position.z * .12) + drift * .29;
+        vec3 q=rotation*(scattered + recoil * wave);
         n=rotation*normalize(normal);
         opacity = 1. - smoothstep(.38 + .25 * speed, 1., scatter);
         gl_PointSize = dotSize * (.77 + .45 * sparkle) * (1. + .10 * q.z);
@@ -229,7 +235,7 @@ function start() {
   gl.enable(gl.DEPTH_TEST);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const position=gl.getAttribLocation(program,'position'), normal=gl.getAttribLocation(program,'normal');
-  const uniforms=Object.fromEntries(['rotation','scale','pigment','selected','picking','scatter','dotSize'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  const uniforms=Object.fromEntries(['rotation','scale','pigment','selected','picking','scatter','impact','dotSize'].map(name=>[name,gl.getUniformLocation(program,name)]));
   function buffer(target,data){
     const handle=gl.createBuffer();
     gl.bindBuffer(target,handle);
@@ -276,6 +282,7 @@ function start() {
       gl.uniform3fv(uniforms.pigment,picking ? (i===0?[1,0,0]:[0,1,0]) : pigments[i]);
       gl.uniform1f(uniforms.selected,Number(i===hover&&!picking));
       gl.uniform1f(uniforms.scatter, burst?.side === i ? progress : 0);
+      gl.uniform1f(uniforms.impact, burst && burst.side !== i ? progress : 0);
       // The triangles are used only in the offscreen picking pass.
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, picking ? mesh.triangles : mesh.points);
       gl.drawElements(picking ? gl.TRIANGLES : gl.POINTS,
