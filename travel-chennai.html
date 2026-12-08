@@ -12,7 +12,8 @@
 .chennai-gallery { display: block; columns: 3; column-gap: 1rem; }
 .chennai-gallery figure { break-inside: avoid; margin: 0 0 1rem; }
 .chennai-gallery img { aspect-ratio: auto; height: auto; }
-#weddings .chennai-gallery { columns: 2; }
+#weddings .chennai-gallery { columns: 2; padding-bottom: 2rem; }
+#weddings .chennai-gallery figure:nth-child(n + 4) { transform: translateY(2rem); }
 .chennai-gallery .wedding-wide { column-span: all; max-width: 42rem; }
 @media (max-width: 640px) {
   .chennai-cover { grid-template-columns: 1fr; }
