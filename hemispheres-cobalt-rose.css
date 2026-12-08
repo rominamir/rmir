@@ -1,0 +1,28 @@
+@import url("sculpture.css");
+@import url("palette.css");
+
+:root{background:var(--ivory);color:var(--ink)}
+h1 em{color:var(--rose)}
+.section.research{--accent:var(--cobalt);--section-tint:var(--cobalt-tint);border-color:var(--cobalt)}
+.section.creative{--accent:var(--rose);--section-tint:var(--rose-tint);border-color:var(--rose)}
+.section[data-active]{background:var(--section-tint)}
+.object canvas{position:relative}
+.brain-note{--accent:var(--cobalt);position:absolute;z-index:2;top:43%;padding:.45rem .7rem;border:1px solid currentColor;border-radius:.3rem;color:var(--accent);background:var(--ivory);text-align:left;cursor:pointer}
+.brain-note span,.brain-note small{display:block}
+.brain-note span{font-size:.78rem;font-weight:700}
+.brain-note small{margin-top:.12rem;font-size:.7rem}
+.brain-note[aria-pressed=true]{background:var(--accent);color:white}
+.brain-note i{position:absolute;top:50%;z-index:-1;height:1px;width:var(--line-length,0px);background:var(--accent);transform-origin:left;transform:rotate(var(--line-angle,0rad));pointer-events:none;opacity:.55}
+.brain-note i::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.note-left{left:12%}
+.note-left i{left:100%}
+.note-right{--accent:var(--rose);right:12%}
+.note-right i{left:0}
+@media(max-width:620px){
+  .note-left{left:0}
+  .note-right{right:0}
+  .brain-note{top:30%;padding:.35rem .45rem}
+  .object-help{bottom:.65rem}
+}
+
+a:focus-visible,button:focus-visible{outline-color:var(--cobalt)}
