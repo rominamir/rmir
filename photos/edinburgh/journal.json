@@ -1,0 +1,40 @@
+{
+  "cover": {
+    "file": "edinburgh-cover.jpg",
+    "alt": "Romina standing on a hillside overlooking Edinburgh beneath a bright, cloud-streaked sky."
+  },
+  "stories": [
+    {
+      "title": "First stop: Edinburgh",
+      "date": "May 2023",
+      "text": "I started my 2023 UK trip in Edinburgh. From the hilltop, I could see the city spread out below me. Down in the Old Town, the rain made the shopfronts on Victoria Street stand out against the wet cobblestones."
+    }
+  ],
+  "photos": [
+    {
+      "file": "edinburgh-castle.jpg",
+      "alt": "Edinburgh Castle above a green, rocky slope beneath an overcast sky.",
+      "caption": "Edinburgh Castle under a gray May sky."
+    },
+    {
+      "file": "victoria-street.jpg",
+      "alt": "Brightly painted shops and pedestrians with umbrellas along a curving cobblestone street.",
+      "caption": "Victoria Street after the rain."
+    },
+    {
+      "file": "statue.jpg",
+      "alt": "A seated bronze statue wearing a yellow traffic cone.",
+      "caption": "A bronze statue with an unlikely hat."
+    },
+    {
+      "file": "monument-arches.jpg",
+      "alt": "An upward view of the pointed stone arches and white statue at the Scott Monument.",
+      "caption": "Looking up through the Scott Monument’s Gothic arches."
+    },
+    {
+      "file": "monument-skyline.jpg",
+      "alt": "The Scott Monument’s dark spire rising above street level, with a clock tower in the distance.",
+      "caption": "The Scott Monument against the Edinburgh skyline."
+    }
+  ]
+}
