@@ -1,0 +1,14 @@
+:root {
+  --ivory: #f6f3ee;
+  --ink: #272431;
+  --cobalt: #294889;
+  --rose: #852c5a;
+  --cobalt-tint: #e8edf8;
+  --rose-tint: #f4e7ee;
+  --muted: #5f5765;
+  --border: #d9d1d8;
+  --paper: var(--ivory);
+  --dark: var(--cobalt);
+  --clay: var(--rose);
+  --line: var(--border);
+}
