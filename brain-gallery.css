@@ -1,0 +1,20 @@
+@import url("hemispheres-cobalt-rose.css");
+
+.stage{padding:clamp(.75rem,2.5vh,2rem) 0 1rem}
+.object{
+  width:min(100%,65rem);
+  height:clamp(24rem,calc(100svh - 8rem),48rem);
+  margin:0 auto;
+}
+.object-help{bottom:.7rem}
+.sections{max-width:48rem;margin:0 auto}
+.sections .section{padding:.8rem 0}
+.object.ready + .sections .section:not([data-active]){visibility:hidden}
+.note-left{left:6%}
+.note-right{right:6%}
+@media(max-width:620px){
+  .object{height:clamp(22rem,69svh,34rem)}
+  .brain-note{top:24%}
+  .note-left{left:0}
+  .note-right{right:0}
+}
