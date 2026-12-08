@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Romina M. | Analytical &amp; Creative Life</title>
 <meta name="description" content="Romina M.’s robotics research, writing, and creative work.">
-<script type="module" src="paper-sculpture.js"></script>
+<script type="module" src="paper-sculpture.js?v=2"></script>
 <style>
   :root {
     color-scheme: light;
@@ -67,9 +67,11 @@
   }
   .sculpture-controls { display: flex; align-items: center; gap: .75rem; font: .76rem/1.4 system-ui, sans-serif; }
   .sculpture-controls button { border: 1px solid #55403780; background: transparent; color: inherit; padding: .45rem .65rem; cursor: pointer; }
-  .sculpture-controls button[aria-pressed="true"] { background: #251e1b; color: #fff; }
-  .sculpture { display: none; position: absolute; top: 0; left: 20%; width: 60%; height: 100%; z-index: 1; cursor: grab; touch-action: none; }
+  .sculpture { display: none; position: absolute; top: 0; left: 20%; width: 60%; height: 100%; z-index: 1; cursor: grab; touch-action: pan-y; }
   .sculpture:active { cursor: grabbing; }
+  .sculpture:focus:not(:focus-visible) { outline: none; }
+  .sculpture:focus-visible { outline: 1px solid #55403780; outline-offset: -5px; }
+  .choice[data-highlight] .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
   .show-sculpture .sculpture { display: block; }
   .show-sculpture img { visibility: hidden; }
   .show-sculpture .choice { width: 20%; }
@@ -88,7 +90,7 @@
     <h1>Romina M.</h1>
     <div class="sculpture-controls">
       <span id="sculpture-status" role="status"></span>
-      <button type="button" id="sculpture-toggle" aria-pressed="false" hidden>Explore in 3D</button>
+      <button type="button" id="sculpture-reset" hidden>Reset view</button>
     </div>
   </header>
   <figure class="frame">
