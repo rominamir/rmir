@@ -32,8 +32,8 @@ async function createView() {
   fill.position.set(4, -2, 3);
   scene.add(fill);
   const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(30, 30),
-    new THREE.ShadowMaterial({ color: 0x5a372e, opacity: .17 }));
-  backdrop.position.z = -1.25;
+    new THREE.ShadowMaterial({ color: 0x5a372e, opacity: .12 }));
+  backdrop.position.z = -.68;
   backdrop.receiveShadow = true;
   scene.add(backdrop);
   const sculpture = new THREE.Group();
@@ -92,16 +92,17 @@ async function createView() {
     group.add(mesh);
   }
 
-  for (let layer = 0; layer < 12; layer++) {
-    const scale = 1 - layer * .047;
-    paper(left, 0x123bd7, (t, u) => {
-      const contour = Math.max(.005, Math.sin(Math.PI * t)) ** .51;
-      const width = .89 + .12 * Math.sin(t * Math.PI * 3.2 + .6);
-      const wave = Math.sin(t * Math.PI * 2 - .5 + layer * .055);
+  for (let layer = 0; layer < 11; layer++) {
+    paper(left, 0x1750ed, (t, u) => {
+      const y = 1 - 2 * t;
+      const across = (layer + .94 * u) / 11;
+      const contour = Math.max(.008, Math.sin(Math.PI * t)) ** .52;
+      const sweep = Math.sin(t * Math.PI * 2 - .65);
+      const depth = .16 + .31 * Math.sin(across * Math.PI * .9);
       return [
-        -.105 - contour * (u * scale * width + (1 - scale) * .15),
-        (1 - 2 * t) * 1.34 * scale + u * .23 * contour * wave,
-        layer * .051 + contour * (.31 * Math.sin(u * Math.PI * .9) + .26 * u * wave)
+        -.125 - across * contour * (1.02 + .16 * sweep),
+        y * (1.34 - across * .10) + .20 * across * contour * sweep,
+        contour * (depth + .125 * Math.sin(u * Math.PI * .83) + .18 * across * sweep)
       ];
     });
   }
