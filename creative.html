@@ -5,29 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creative Life | Romina Mir</title>
 <link rel="stylesheet" href="site-v2.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script defer src="travel-countries.js"></script>
 </head>
 <body class="studio">
 <header><a href="index.html">Romina Mir</a><nav aria-label="Explore the site"><a href="research.html">Left Brain</a><a href="creative.html" aria-current="page">Right Brain</a></nav></header>
 <main class="wrap">
   <section class="page-intro"><span class="label">Right Brain</span><h1>Creative life</h1></section>
-  <section id="travel" class="travel" aria-labelledby="travel-heading">
-    <h2 id="travel-heading">Travels</h2>
-    <p>Choose a country to zoom in, then select a city to open its journal and photo gallery.</p>
-    <div id="map-filters" class="map-filters" aria-label="Map regions" hidden><button type="button" data-region="all" aria-pressed="true">World</button><button type="button" data-region="Europe" aria-pressed="false">Europe</button><button type="button" data-region="Americas" aria-pressed="false">Americas</button><button type="button" data-region="Asia" aria-pressed="false">Asia</button></div>
-    <p id="country-picker" hidden><label for="travel-country">Country</label>
-      <select id="travel-country"><option value="">Choose a country</option></select>
-    </p>
-    <p id="country-status" role="status" hidden></p>
-    <div id="travel-map" role="region" aria-label="Interactive map of travel destinations" hidden></div>
-    <div class="destination-groups"><section class="destination-group" data-group="Europe"><h3>Europe</h3><ul><li><a href="travel-budapest.html" data-country="Hungary" data-kind="city" data-lat="47.4979" data-lon="19.0402">Budapest</a></li><li><a href="travel-cambridge.html" data-country="United Kingdom" data-kind="city" data-lat="52.2053" data-lon="0.1218">Cambridge</a></li><li><a href="travel-durham.html" data-country="United Kingdom" data-kind="city" data-lat="54.7761" data-lon="-1.5733">Durham</a></li><li><a href="travel-edinburgh.html" data-country="United Kingdom" data-kind="city" data-lat="55.9533" data-lon="-3.1883">Edinburgh</a></li><li><a href="travel-florence.html" data-country="Italy" data-kind="city" data-lat="43.7696" data-lon="11.2558">Florence (Firenze)</a></li><li><a href="travel-italy.html" data-country="Italy" data-kind="country" data-lat="42.5" data-lon="13.5">Italy</a></li><li><a href="travel-liechtenstein.html" data-country="Liechtenstein" data-kind="country" data-lat="47.141" data-lon="9.521">Liechtenstein</a></li><li><a href="travel-london.html" data-country="United Kingdom" data-kind="city" data-lat="51.5072" data-lon="-0.1276">London</a></li><li><a href="travel-munich.html" data-country="Germany" data-kind="city" data-lat="48.1351" data-lon="11.582">Munich</a></li><li><a href="travel-nancy.html" data-country="France" data-kind="city" data-lat="48.6921" data-lon="6.1844">Nancy</a></li><li><a href="travel-paris.html" data-country="France" data-kind="city" data-lat="48.8566" data-lon="2.3522">Paris</a></li><li><a href="travel-rome.html" data-country="Italy" data-kind="city" data-lat="41.9028" data-lon="12.4964">Rome</a></li><li><a href="travel-salzburg.html" data-country="Austria" data-kind="city" data-lat="47.8095" data-lon="13.055">Salzburg</a></li><li><a href="travel-strasbourg.html" data-country="France" data-kind="city" data-lat="48.5734" data-lon="7.7521">Strasbourg</a></li><li><a href="travel-stuttgart.html" data-country="Germany" data-kind="city" data-lat="48.7758" data-lon="9.1829">Stuttgart</a></li><li><a href="travel-vienna.html" data-country="Austria" data-kind="city" data-lat="48.2082" data-lon="16.3738">Vienna</a></li><li><a href="travel-york.html" data-country="United Kingdom" data-kind="city" data-lat="53.959" data-lon="-1.0815">York</a></li><li><a href="travel-zurich.html" data-country="Switzerland" data-kind="city" data-lat="47.3769" data-lon="8.5417">Zürich</a></li></ul></section><section class="destination-group" data-group="Americas"><h3>Americas</h3><ul><li><a href="travel-brazil.html" data-country="Brazil" data-kind="country" data-lat="-14.2" data-lon="-51.9">Brazil</a></li><li><a href="travel-mexico-city.html" data-country="Mexico" data-kind="city" data-lat="19.4326" data-lon="-99.1332">Mexico City (CDMX)</a></li><li><a href="travel-montreal.html" data-country="Canada" data-kind="city" data-lat="45.5019" data-lon="-73.5674">Montréal</a></li><li><a href="travel-oaxaca.html" data-country="Mexico" data-kind="city" data-lat="17.0732" data-lon="-96.7266">Oaxaca</a></li><li><a href="travel-panama.html" data-country="Panama" data-kind="country" data-lat="8.54" data-lon="-80.78">Panama</a></li><li><a href="travel-quebec-city.html" data-country="Canada" data-kind="city" data-lat="46.8139" data-lon="-71.208">Québec City</a></li><li><a href="travel-toronto.html" data-country="Canada" data-kind="city" data-lat="43.6532" data-lon="-79.3832">Toronto</a></li><li><a href="travel-vancouver.html" data-country="Canada" data-kind="city" data-lat="49.2827" data-lon="-123.1207">Vancouver</a></li></ul></section><section class="destination-group" data-group="Asia"><h3>Asia</h3><ul><li><a href="travel-agra.html" data-country="India" data-kind="city" data-lat="27.1751" data-lon="78.0421">Agra · Taj Mahal</a></li><li><a href="travel-india.html" data-country="India" data-kind="country" data-lat="20.59" data-lon="78.96">India</a></li><li><a href="travel-isfahan.html" data-country="Iran" data-kind="city" data-lat="32.6546" data-lon="51.668">Isfahan</a></li><li><a href="travel-new-delhi.html" data-country="India" data-kind="city" data-lat="28.6139" data-lon="77.209">New Delhi</a></li><li><a href="travel-singapore.html" data-country="Singapore" data-kind="city" data-lat="1.3521" data-lon="103.8198">Singapore</a></li></ul></section></div>
-  </section>
-  <div class="grid">
-    <section class="card"><figure class="placeholder"><figcaption class="label">Music photo placeholder</figcaption></figure><h3>Music</h3><p>Naser in the House</p><p>Space for recordings, mixes, and photos.</p></section>
-    <section class="card"><figure class="placeholder"><figcaption class="label">Cooking photo placeholder</figcaption></figure><h3>Cooking</h3><p>Space for recipes and photos from the kitchen.</p></section>
-    <section class="card"><figure class="placeholder"><figcaption class="label">Painting photo placeholder</figcaption></figure><h3>Painting</h3><p>Space for finished paintings and works in progress.</p></section>
+  <div class="track-grid">
+    <article class="track-card" id="travel">
+      <h2><a href="travel.html">Travels →</a></h2>
+      <p>A map of the places I’ve visited, with city journals and photo galleries.</p>
+    </article>
+    <article class="track-card" id="music">
+      <h2><a href="music.html">Music →</a></h2>
+      <p>Naser in the House, recordings, and mixes.</p>
+    </article>
+    <article class="track-card" id="cooking">
+      <h2><a href="cooking.html">Cooking →</a></h2>
+      <p>Recipes and photos from the kitchen.</p>
+    </article>
+    <article class="track-card" id="painting">
+      <h2><a href="painting.html">Painting →</a></h2>
+      <p>Finished paintings and works in progress.</p>
+    </article>
   </div>
 </main>
 <footer><span>Romina Mir</span><a href="index.html">Home ↑</a></footer>

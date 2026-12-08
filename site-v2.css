@@ -83,3 +83,12 @@ p{line-height:1.55}
 .paper-list p{margin:.35rem 0 0}
 .inline-links{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin-top:1.4rem}
 .research .feature h2{font-size:clamp(2rem,4vw,4rem)}
+
+/* Creative tracks */
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 4rem}
+.track-card{background:#e9d9c9;border-top:1px solid var(--line);padding:clamp(1.25rem,4vw,2.6rem)}
+.track-card h2{font-size:clamp(2rem,4.5vw,3.5rem)}
+.track-card h2 a:hover{color:var(--clay)}
+.track-card p{margin-bottom:0}
+.creative-tracks{justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 1rem;margin-bottom:1.6rem}
+@media(max-width:550px){.track-grid{grid-template-columns:1fr}}
