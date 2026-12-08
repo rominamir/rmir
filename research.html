@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Romina M.</title>
 <link rel="stylesheet" href="editorial-cobalt-rose.css">
+<style>
+  .news-timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .news-entry{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+  .news-entry time{align-self:start;justify-self:start;padding:.35rem .65rem;border-radius:.25rem;background:var(--cobalt-tint);color:var(--cobalt)}
+  .news-entry h3{font-size:clamp(1.35rem,3vw,2rem);line-height:1.1;letter-spacing:-.035em}
+  .news-entry h3 a{text-decoration-color:transparent}
+  .news-entry h3 a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+  .news-entry p{margin:.45rem 0 0;max-width:62ch}
+  @media(max-width:580px){.news-entry{grid-template-columns:1fr;gap:.7rem}}
+</style>
 </head>
 <body class="research">
 <header><a href="index.html">Romina M.</a><nav aria-label="Explore the site"><a href="research.html" aria-current="page">Left Brain</a><a href="creative.html">Right Brain</a></nav></header>
@@ -12,10 +22,9 @@
   <section class="page-intro">
     <span class="label">Left Brain</span>
     <h1>Research</h1>
-    <p>I’m Romina M., an SBI fellow at the Carnegie Bosch Institute. My research explores how robots learn dexterous manipulation through practice, sensing, and human demonstrations. My current work focuses on embodied AI.</p>
+    <p>I’m Romina M., a CBI fellow at the Carnegie Bosch Institute. I study how robots develop dexterous manipulation skills through practice, sensing, and human demonstrations. That work informs my current research in embodied AI, where I explore how a robot’s body and interactions with the world shape what it can learn.</p>
     <div class="inline-links">
       <a href="https://www.linkedin.com/in/rmir/">LinkedIn ↗</a>
-
       <a href="#news">News ↓</a>
       <a href="#writing">Writing ↓</a>
       <a href="#publications">Publications ↓</a>
@@ -27,16 +36,22 @@
   </section>
   <section class="research-section" id="news">
     <h2>Selected news</h2>
-    <ul class="paper-list">
-      <li>
+    <ol class="news-timeline">
+      <li class="news-entry">
         <time class="label" datetime="2026-07">July 2026</time>
-        <p>Co-organized the third <a href="https://semrob.github.io/">SemRob workshop</a> at Robotics: Science and Systems, focused on semantic reasoning and goal understanding in robotics.</p>
+        <div>
+          <h3><a href="https://semrob.github.io/">SemRob workshop at RSS</a></h3>
+          <p>Co-organized the third edition of SemRob, a workshop on semantic reasoning and goal understanding in robotics.</p>
+        </div>
       </li>
-      <li>
+      <li class="news-entry">
         <time class="label" datetime="2025-04">April 2025</time>
-        <p>Published a <a href="https://doi.org/10.1126/sciadv.adp8407">study in Science Advances</a> on how the order of practice and haptic feedback affect robotic object manipulation.</p>
+        <div>
+          <h3><a href="https://doi.org/10.1126/sciadv.adp8407">Dexterous manipulation paper in Science Advances</a></h3>
+          <p>Our study examined how the order of practice and haptic feedback affect a robot’s ability to manipulate objects.</p>
+        </div>
       </li>
-    </ul>
+    </ol>
   </section>
   <section class="research-section" id="writing">
     <h2>Writing</h2>
