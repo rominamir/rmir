@@ -165,7 +165,28 @@ function start() {
         );
         float spread = scatter * (1.35 - .35 * scatter) * (.45 + 1.05 * speed);
         vec3 displacement = position * .85 + drift * 2.9;
-        vec3 q=rotation*(position + displacement * spread);
+        vec3 scattered = position + displacement * spread;
+        if (scatter > 0. && displacement.x * position.x < 0.) {
+          // Reflect particles from an ellipsoid approximating the opposite half.
+          vec3 center = vec3(-sign(position.x) * .51, 0., 0.);
+          vec3 radii = vec3(.44, .63, 1.23);
+          vec3 origin = (position - center) / radii;
+          vec3 direction = displacement / radii;
+          float a = dot(direction, direction);
+          float b = dot(origin, direction);
+          float c = dot(origin, origin) - 1.;
+          float discriminant = b * b - a * c;
+          if (discriminant > 0. && a > .0001) {
+            float hit = (-b - sqrt(discriminant)) / a;
+            if (hit >= 0. && hit < spread) {
+              vec3 contact = position + displacement * hit;
+              vec3 surfaceNormal = normalize((contact - center) / (radii * radii));
+              vec3 bounce = reflect(displacement, surfaceNormal) * .72;
+              scattered = contact + bounce * (spread - hit);
+            }
+          }
+        }
+        vec3 q=rotation*scattered;
         n=rotation*normalize(normal);
         opacity = 1. - smoothstep(.38 + .25 * speed, 1., scatter);
         gl_PointSize = dotSize * (.77 + .45 * sparkle) * (1. + .10 * q.z);
