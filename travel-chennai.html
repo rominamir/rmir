@@ -9,12 +9,15 @@
 .chennai-cover { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 0; }
 .chennai-cover::after { display: none; }
 .chennai-cover img { position: static; display: block; height: clamp(22rem, 53vw, 39rem); object-position: center 65%; }
+.chennai-gallery { display: block; columns: 3; column-gap: 1rem; }
+.chennai-gallery figure { break-inside: avoid; margin: 0 0 1rem; }
 .chennai-gallery img { aspect-ratio: auto; height: auto; }
-.chennai-gallery .wedding-wide { grid-column: 1 / -1; width: min(100%, 42rem); }
+#weddings .chennai-gallery { columns: 2; }
+.chennai-gallery .wedding-wide { column-span: all; max-width: 42rem; }
 @media (max-width: 640px) {
   .chennai-cover { grid-template-columns: 1fr; }
   .chennai-cover img { height: auto; }
-  .chennai-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chennai-gallery { columns: 2; }
 }
 </style>
 </head>
@@ -40,31 +43,31 @@
   <section class="journal-section" id="photos">
     <h2>Around Chennai</h2>
     <div class="journal-gallery chennai-gallery">
-      <figure><img src="photos/chennai/flower-market.jpg" alt="Yellow and white flower garlands at a street stall." loading="lazy"><figcaption>Yellow and white flower garlands at a street stall.</figcaption></figure>
-      <figure><img src="photos/chennai/market-street.jpg" alt="Shopfronts beneath an old columned building." loading="lazy"><figcaption>Shopfronts beneath an old columned building.</figcaption></figure>
-      <figure><img src="photos/chennai/tea-counter.jpg" alt="A vendor lifts a metal cup behind the tea counter." loading="lazy"><figcaption>A vendor lifts a metal cup behind the tea counter.</figcaption></figure>
-      <figure><img src="photos/chennai/yellow-food-cart.jpg" alt="A yellow food cart on the street." loading="lazy"><figcaption>A yellow food cart on the street.</figcaption></figure>
-      <figure><img src="photos/chennai/courtyard.jpg" alt="A potted palm in a shaded courtyard." loading="lazy"><figcaption>A potted palm in a shaded courtyard.</figcaption></figure>
-      <figure><img src="photos/chennai/stone-shrine.jpg" alt="A figure carved into a stone shrine." loading="lazy"><figcaption>A figure carved into a stone shrine.</figcaption></figure>
-      <figure><img src="photos/chennai/stone-towers.jpg" alt="In front of two carved stone towers." loading="lazy"><figcaption>In front of two carved stone towers.</figcaption></figure>
-      <figure><img src="photos/chennai/dosa.jpg" alt="Dosa with chutneys and sambar." loading="lazy"><figcaption>Dosa with chutneys and sambar.</figcaption></figure>
-      <figure><img src="photos/chennai/sunset.jpg" alt="The sun drops toward the treeline." loading="lazy"><figcaption>The sun drops toward the treeline.</figcaption></figure>
-      <figure><img src="photos/chennai/sugarcane-press.jpg" alt="A vendor at a red sugarcane press." loading="lazy"><figcaption>A vendor at a red sugarcane press.</figcaption></figure>
-      <figure><img src="photos/chennai/melon-stall.jpg" alt="Melons stacked at a roadside stall." loading="lazy"><figcaption>Melons stacked at a roadside stall.</figcaption></figure>
-      <figure><img src="photos/chennai/auto-rickshaw.jpg" alt="A street view from inside an auto-rickshaw." loading="lazy"><figcaption>A street view from inside an auto-rickshaw.</figcaption></figure>
-      <figure><img src="photos/chennai/temple-relief.jpg" alt="Elephants carved into a stone wall." loading="lazy"><figcaption>Elephants carved into a stone wall.</figcaption></figure>
-      <figure><img src="photos/chennai/rock-relief.jpg" alt="An outdoor rock relief with elephants and other carved figures." loading="lazy"><figcaption>An outdoor rock relief with elephants and other carved figures.</figcaption></figure>
+      <figure><img src="photos/chennai/flower-market.jpg" width="360" height="480" alt="Yellow and white flower garlands at a street stall." loading="lazy"><figcaption>Yellow and white flower garlands at a street stall.</figcaption></figure>
+      <figure><img src="photos/chennai/market-street.jpg" width="360" height="480" alt="Shopfronts beneath an old columned building." loading="lazy"><figcaption>Shopfronts beneath an old columned building.</figcaption></figure>
+      <figure><img src="photos/chennai/tea-counter.jpg" width="360" height="640" alt="A vendor lifts a metal cup behind the tea counter." loading="lazy"><figcaption>A vendor lifts a metal cup behind the tea counter.</figcaption></figure>
+      <figure><img src="photos/chennai/yellow-food-cart.jpg" width="360" height="480" alt="A yellow food cart on the street." loading="lazy"><figcaption>A yellow food cart on the street.</figcaption></figure>
+      <figure><img src="photos/chennai/courtyard.jpg" width="360" height="480" alt="A potted palm in a shaded courtyard." loading="lazy"><figcaption>A potted palm in a shaded courtyard.</figcaption></figure>
+      <figure><img src="photos/chennai/stone-shrine.jpg" width="360" height="480" alt="A figure carved into a stone shrine." loading="lazy"><figcaption>A figure carved into a stone shrine.</figcaption></figure>
+      <figure><img src="photos/chennai/stone-towers.jpg" width="360" height="480" alt="In front of two carved stone towers." loading="lazy"><figcaption>In front of two carved stone towers.</figcaption></figure>
+      <figure><img src="photos/chennai/dosa.jpg" width="360" height="480" alt="Dosa with chutneys and sambar." loading="lazy"><figcaption>Dosa with chutneys and sambar.</figcaption></figure>
+      <figure><img src="photos/chennai/sunset.jpg" width="360" height="480" alt="The sun drops toward the treeline." loading="lazy"><figcaption>The sun drops toward the treeline.</figcaption></figure>
+      <figure><img src="photos/chennai/sugarcane-press.jpg" width="360" height="480" alt="A vendor at a red sugarcane press." loading="lazy"><figcaption>A vendor at a red sugarcane press.</figcaption></figure>
+      <figure><img src="photos/chennai/melon-stall.jpg" width="310" height="552" alt="Melons stacked at a roadside stall." loading="lazy"><figcaption>Melons stacked at a roadside stall.</figcaption></figure>
+      <figure><img src="photos/chennai/auto-rickshaw.jpg" width="360" height="480" alt="A street view from inside an auto-rickshaw." loading="lazy"><figcaption>A street view from inside an auto-rickshaw.</figcaption></figure>
+      <figure><img src="photos/chennai/temple-relief.jpg" width="360" height="480" alt="Elephants carved into a stone wall." loading="lazy"><figcaption>Elephants carved into a stone wall.</figcaption></figure>
+      <figure><img src="photos/chennai/rock-relief.jpg" width="360" height="480" alt="An outdoor rock relief with elephants and other carved figures." loading="lazy"><figcaption>An outdoor rock relief with elephants and other carved figures.</figcaption></figure>
     </div>
   </section>
   <section class="journal-section" id="weddings">
     <h2>Weddings</h2>
     <p>What I remember most are the details: the jasmine in the bride’s hair, the colors of the saris, and watching a henna pattern take shape on my palm.</p>
     <div class="journal-gallery chennai-gallery">
-      <figure class="wedding-wide"><img src="photos/chennai/wedding-ceremony.jpg" alt="The couple and their guests gather beside a flower-covered canopy." loading="lazy"><figcaption>The couple and their guests gather beside a flower-covered canopy.</figcaption></figure>
-      <figure><img src="photos/chennai/wedding-jasmine.jpg" alt="Jasmine flowers and gold ornaments woven into the bride’s hair." loading="lazy"><figcaption>Jasmine flowers and gold ornaments woven into the bride’s hair.</figcaption></figure>
-      <figure><img src="photos/chennai/wedding-saris.jpg" alt="A view from above of guests in brightly colored saris." loading="lazy"><figcaption>A view from above of guests in brightly colored saris.</figcaption></figure>
-      <figure><img src="photos/chennai/wedding-henna.jpg" alt="Getting henna under a striped canopy." loading="lazy"><figcaption>Getting henna under a striped canopy.</figcaption></figure>
-      <figure><img src="photos/chennai/wedding-henna-detail.jpg" alt="A close-up of the henna design on my palm." loading="lazy"><figcaption>A close-up of the henna design on my palm.</figcaption></figure>
+      <figure class="wedding-wide"><img src="photos/chennai/wedding-ceremony.jpg" width="480" height="360" alt="The couple and their guests gather beside a flower-covered canopy." loading="lazy"><figcaption>The couple and their guests gather beside a flower-covered canopy.</figcaption></figure>
+      <figure><img src="photos/chennai/wedding-jasmine.jpg" width="360" height="480" alt="Jasmine flowers and gold ornaments woven into the bride’s hair." loading="lazy"><figcaption>Jasmine flowers and gold ornaments woven into the bride’s hair.</figcaption></figure>
+      <figure><img src="photos/chennai/wedding-saris.jpg" width="360" height="480" alt="A view from above of guests in brightly colored saris." loading="lazy"><figcaption>A view from above of guests in brightly colored saris.</figcaption></figure>
+      <figure><img src="photos/chennai/wedding-henna.jpg" width="360" height="480" alt="Getting henna under a striped canopy." loading="lazy"><figcaption>Getting henna under a striped canopy.</figcaption></figure>
+      <figure><img src="photos/chennai/wedding-henna-detail.jpg" width="360" height="480" alt="A close-up of the henna design on my palm." loading="lazy"><figcaption>A close-up of the henna design on my palm.</figcaption></figure>
     </div>
   </section>
 </main>
