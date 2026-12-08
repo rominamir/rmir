@@ -3,105 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Romina M. | Analytical &amp; Creative Life</title>
-<meta name="description" content="Romina M.’s robotics research, writing, and creative work.">
-<script type="module" src="paper-sculpture.js?v=3"></script>
+<title>Romina M. — Analytical & Creative Life</title>
+<meta name="description" content="Explore the analytical and creative work of Romina M. through an interactive brain sculpture.">
 <style>
-  :root {
-    color-scheme: light;
-    background: #f2e8de;
-    color: #251e1b;
-    font-family: Georgia, serif;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; }
-  main { width: min(100% - 3rem, 90rem); margin-inline: auto; }
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 1.2rem .85rem;
-    border-bottom: 1px solid #55403755;
-  }
-  h1 { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.6rem); font-weight: 400; letter-spacing: -.055em; }
-  .frame { position: relative; margin: 0; }
-  .frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-  .choice {
-    position: absolute;
-    inset-block: 0;
-    width: 50%;
-    display: flex;
-    align-items: center;
-    color: var(--ink);
-    text-decoration: none;
-    padding-inline: 3%;
-  }
-  .analytical { left: 0; --ink: #182765; }
-  .creative { right: 0; justify-content: end; --ink: #762d28; }
-  .label { display: grid; gap: .65rem; }
-  .side { font: 600 .66rem/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .19em; }
-  .name { font-size: clamp(1.4rem, 3vw, 3.1rem); line-height: 1; letter-spacing: -.055em; }
-  .arrow { display: inline-block; font: 400 .55em/1 system-ui, sans-serif; vertical-align: .25em; transition: transform .2s ease; }
-  .choice:is(:hover, :focus-visible) .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-  .choice:is(:hover, :focus-visible) .arrow { transform: translate(.15em, -.15em); }
-  .choice:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
-  @media (min-width: 761px) {
-    .frame img { max-width: min(100%, calc((100svh - 5rem) * 1.5)); margin-inline: auto; }
-    .name { font-size: clamp(1.35rem, min(3vw, 5vh), 3.1rem); }
-  }
-  @media (max-width: 760px) {
-    main { width: min(100% - 1.5rem, 40rem); }
-    .frame { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .frame img { grid-column: 1 / -1; }
-    .choice { position: static; width: auto; padding: 1rem .5rem; border-top: 1px solid #55403755; }
-    .creative { border-left: 1px solid #55403755; }
-    .choice::after { content: ""; position: absolute; top: 0; width: 50%; aspect-ratio: 3 / 4; }
-    .analytical::after { left: 0; }
-    .creative::after { right: 0; }
-  }
-  .sculpture-controls { display: flex; align-items: center; gap: .75rem; font: .76rem/1.4 system-ui, sans-serif; }
-  .sculpture-controls button { border: 1px solid #55403780; background: transparent; color: inherit; padding: .45rem .65rem; cursor: pointer; }
-  .sculpture { display: none; position: absolute; top: 0; left: 20%; width: 60%; height: 100%; z-index: 1; cursor: grab; touch-action: pan-y; }
-  .sculpture:active { cursor: grabbing; }
-  .sculpture:focus:not(:focus-visible) { outline: none; }
-  .sculpture:focus-visible { outline: 1px solid #55403780; outline-offset: -5px; }
-  .choice[data-highlight] .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-  .show-sculpture .sculpture { display: block; }
-  .show-sculpture img { visibility: hidden; }
-  .show-sculpture .choice { width: 20%; }
-  @media (max-width: 760px) {
-    .sculpture { left: 0; width: 100%; height: auto; aspect-ratio: 3 / 2; }
-    .show-sculpture .choice { width: auto; }
-    .show-sculpture .choice::after { display: none; }
-    .sculpture-controls { flex-direction: column; align-items: end; gap: .25rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+:root{color-scheme:dark;--paper:#ece5d9;--muted:#aba198;--line:#ffffff29;--warm:#e4ad86;--cool:#abbce1}
+*{box-sizing:border-box}body{margin:0;background:#121318;color:var(--paper);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1760px;margin:auto;padding:0 clamp(22px,5vw,84px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:20px 0}
+header{border-bottom:1px solid var(--line)}header strong{font-weight:550;font-size:19px;letter-spacing:-.03em}
+.meta{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.intro{text-align:center;padding:clamp(30px,6vh,72px) 0 0}
+h1{font:400 clamp(50px,8vw,124px)/.95 Georgia,serif;letter-spacing:-.075em;margin:0}
+.intro p{color:var(--muted);margin:16px 0 0}
+.stage{position:relative;height:clamp(300px,52vh,660px);isolation:isolate;margin:0 auto;max-width:1080px;display:grid;place-items:center}
+.stage::before{content:'';position:absolute;inset:8% 0;z-index:-1;background:radial-gradient(ellipse at 37% 50%,#42516b3b,transparent 46%),radial-gradient(ellipse at 64% 55%,#9c5f3e30,transparent 48%);pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+canvas.dragging{cursor:grabbing!important}
+.controls{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap}
+button{color:var(--paper);background:#121318;border:1px solid var(--line);border-radius:50%;height:36px;width:36px;font-size:19px;cursor:pointer}
+button:hover{background:#2a292f}
+nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;color:inherit;padding:20px clamp(12px,3vw,42px);display:grid;grid-template-columns:1fr auto;align-items:end;transition:background .2s ease}
+nav a + a{border-left:1px solid var(--line)}
+nav a:hover,nav a:focus-visible,nav a.active{background:#ffffff0b}
+nav small{grid-column:1/-1;color:var(--cool)}nav a+a small{color:var(--warm)}
+nav strong{font:400 clamp(24px,4vw,54px)/1.12 Georgia,serif;letter-spacing:-.055em;margin-top:5px}
+nav span{font-size:clamp(15px,2.5vw,28px);margin-left:8px}
+:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+.fallback{color:var(--muted);text-align:center}
+[hidden]{display:none!important}
+@media(max-width:560px){.stage{height:clamp(270px,44vh,430px)}.controls{bottom:10px}.intro{padding-top:38px}header,footer{padding:15px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>Romina M.</h1>
-    <div class="sculpture-controls">
-      <span id="sculpture-status" role="status"></span>
-      <button type="button" id="sculpture-reset" hidden>Reset view</button>
-    </div>
-  </header>
-  <figure class="frame">
-    <img src="brain-paper-study.jpg" width="1536" height="1024" fetchpriority="high" alt="Layered cobalt folds and a sweeping coral ribbon form two abstract hemispheres.">
-    <a class="choice analytical" href="research.html">
-      <span class="label"><span class="side">Left Brain</span><span class="name">Analytical Life <span class="arrow" aria-hidden="true">↗</span></span></span>
-    </a>
-    <a class="choice creative" href="creative.html">
-      <span class="label"><span class="side">Right Brain</span><span class="name">Creative Life <span class="arrow" aria-hidden="true">↗</span></span></span>
-    </a>
-  </figure>
+<header><strong>Romina M.</strong><span class="meta">Portfolio</span></header>
+<section class="intro" aria-labelledby="title">
+<h1 id="title">Two ways of thinking.</h1>
+<p>Explore my analytical and creative work.</p>
+</section>
+<figure class="stage" aria-label="Interactive sculpture of the two cerebral hemispheres">
+<canvas hidden tabindex="0" aria-label="Brain sculpture. Use arrow keys to rotate. The links below open each portfolio section."></canvas>
+<p class="fallback">Choose a hemisphere below to explore.</p>
+<div class="controls" hidden><span class="meta">Drag to rotate · Select a side</span><button type="button" aria-label="Reset view" title="Reset view">↺</button></div>
+</figure>
+<nav aria-label="Portfolio sections">
+<a href="https://rominamir.github.io/rmir/research.html"><small class="meta">Left hemisphere</small><strong>Analytical Life</strong><span aria-hidden="true">↗</span></a>
+<a href="https://rominamir.github.io/rmir/creative.html"><small class="meta">Right hemisphere</small><strong>Creative Life</strong><span aria-hidden="true">↗</span></a>
+</nav>
+<footer><span class="meta">Romina M.</span></footer>
 </main>
+<script>
+'use strict';
+
+const canvas = document.querySelector('canvas');
+const links = [...document.querySelectorAll('nav a')];
+const controls = document.querySelector('.controls');
+const fallback = document.querySelector('.fallback');
+const gl = canvas.getContext('webgl', {antialias:true, alpha:true});
+
+function makeMesh(side) {
+  const rings = 180;
+  const segments = 112;
+  const vertices = [];
+  const indices = [];
+  for (let i = 0; i <= rings; i++) {
+    const theta = .001 + (Math.PI - .002) * i / rings;
+    const z = Math.cos(theta);
+    const width = Math.sin(theta) * (1 + .10*z - .12*z*z);
+    for (let j = 0; j <= segments; j++) {
+      const phi = Math.PI * j / segments;
+      const lateral = Math.sin(phi) * width;
+      const vertical = Math.cos(phi) * width;
+      // Warped bands give the surface continuous ridges and recessed sulci.
+      const phase = z*24 + vertical*16 + lateral*10
+        + 3.2*Math.sin(vertical*5-z*6+lateral*4)
+        + 2.2*Math.sin(lateral*9+z*5+side*.26)
+        + 1.15*Math.sin(z*11-vertical*9);
+      const groove = Math.pow(.5+.5*Math.sin(phase), 5);
+      const cross = Math.pow(.5+.5*Math.sin(z*22-vertical*20+6*Math.sin(lateral*4+z*3)), 7);
+      const height = .030 - .077*groove - .027*cross;
+      const edgeFade = Math.min(1, lateral*16);
+      const x = .085 + lateral*(.91 + height*edgeFade) + .014*Math.sin(z*12)*width;
+      const y = vertical*(.69 + height) - .09*z + .06*z*z + .055*lateral*z;
+      vertices.push(side*x, y, z*(1.38 + height*.65));
+      if (i < rings && j < segments) {
+        const a = i*(segments+1)+j, b = a+segments+1;
+        indices.push(a,b,a+1,b,b+1,a+1);
+      }
+    }
+  }
+
+  // Close the medial face so each hemisphere remains a solid when turned.
+  const center = vertices.length / 3;
+  vertices.push(side*.085, 0, 0);
+  const edge = [];
+  for (let i=0;i<=rings;i++) edge.push(i*(segments+1));
+  for (let i=rings;i>=0;i--) edge.push(i*(segments+1)+segments);
+  edge.forEach((vertex,i)=>indices.push(center,vertex,edge[(i+1)%edge.length]));
+
+  const normals = new Float32Array(vertices.length);
+  for (let i=0;i<indices.length;i+=3) {
+    const a=indices[i]*3,b=indices[i+1]*3,c=indices[i+2]*3;
+    const ux=vertices[b]-vertices[a],uy=vertices[b+1]-vertices[a+1],uz=vertices[b+2]-vertices[a+2];
+    const vx=vertices[c]-vertices[a],vy=vertices[c+1]-vertices[a+1],vz=vertices[c+2]-vertices[a+2];
+    const nx=(uz*vy-uy*vz)*side,ny=(ux*vz-uz*vx)*side,nz=(uy*vx-ux*vy)*side;
+    for(const p of [a,b,c]) {normals[p]+=nx;normals[p+1]+=ny;normals[p+2]+=nz;}
+  }
+  return {vertices:new Float32Array(vertices),normals,indices:new Uint16Array(indices)};
+}
+
+function start() {
+  if (!gl) return;
+  const program=gl.createProgram();
+  const shaders=[
+    [gl.VERTEX_SHADER,`
+      attribute vec3 position, normal;
+      uniform mat3 rotation;
+      uniform vec2 scale;
+      varying vec3 n,p;
+      void main(){
+        vec3 q=rotation*position;
+        n=rotation*normalize(normal);
+        p=position;
+        gl_Position=vec4(q.xy*scale,q.z*-.21,1.);
+      }
+    `],
+    [gl.FRAGMENT_SHADER,`
+      precision mediump float;
+      uniform vec3 pigment;
+      uniform float selected;
+      varying vec3 n,p;
+      void main(){
+        vec3 N=normalize(n);
+        vec3 key=normalize(vec3(-.54,.79,1.));
+        float light=max(dot(N,key),0.);
+        float fill=max(dot(N,normalize(vec3(.9,-.3,.22))),0.);
+        float shine=pow(max(dot(N,normalize(key+vec3(0,0,1))),0.),23.);
+        float noise=fract(sin(dot(p,vec3(116.1,371.7,59.6)))*1941.7);
+        vec3 color=pigment*(.24+.70*light+.17*fill)+vec3(.95,.81,.71)*shine*.24;
+        color+= (noise-.5)*.022 + selected*.065;
+        gl_FragColor=vec4(color,1.);
+      }
+    `]
+  ];
+  for (const [kind,source] of shaders) {
+    const shader=gl.createShader(kind);
+    gl.shaderSource(shader,source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program,shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  const position=gl.getAttribLocation(program,'position'), normal=gl.getAttribLocation(program,'normal');
+  const uniforms=Object.fromEntries(['rotation','scale','pigment','selected'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  function buffer(target,data){
+    const handle=gl.createBuffer();
+    gl.bindBuffer(target,handle);
+    gl.bufferData(target,data,gl.STATIC_DRAW);
+    return handle;
+  }
+  const meshes=[-1,1].map(side=>{
+    const mesh=makeMesh(side);
+    return {position:buffer(gl.ARRAY_BUFFER,mesh.vertices),normal:buffer(gl.ARRAY_BUFFER,mesh.normals),index:buffer(gl.ELEMENT_ARRAY_BUFFER,mesh.indices),count:mesh.indices.length};
+  });
+  const pigments=[[.56,.65,.84],[.88,.56,.40]];
+  const initialPitch=1.19, initialYaw=-.12;
+  let pitch=initialPitch,yaw=initialYaw,hover=-1,frame=0,pointer;
+  const pixels=new Uint8Array(4);
+  function render(picking=false){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const width=Math.max(1,Math.round(canvas.clientWidth*dpr)),height=Math.max(1,Math.round(canvas.clientHeight*dpr));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    gl.viewport(0,0,width,height);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
+    gl.uniformMatrix3fv(uniforms.rotation,false,[cy,sp*sy,-cp*sy,0,cp,sp,sy,-sp*cy,cp*cy]);
+    const size=Math.min(width*.39,height*.69);
+    gl.uniform2f(uniforms.scale,size/width,size/height);
+    meshes.forEach((mesh,i)=>{
+      for(const [handle,attribute] of [[mesh.position,position],[mesh.normal,normal]]){
+        gl.bindBuffer(gl.ARRAY_BUFFER,handle);
+        gl.enableVertexAttribArray(attribute);
+        gl.vertexAttribPointer(attribute,3,gl.FLOAT,false,0,0);
+      }
+      gl.uniform3fv(uniforms.pigment,picking ? (i===0?[1,0,0]:[0,1,0]) : pigments[i]);
+      gl.uniform1f(uniforms.selected,Number(i===hover&&!picking));
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.index);
+      gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
+    });
+  }
+  function redraw(){
+    if (!frame) frame=requestAnimationFrame(()=>{frame=0;render();});
+  }
+  function pick(event){
+    const rect=canvas.getBoundingClientRect();
+    const x=Math.floor((event.clientX-rect.left)*canvas.width/rect.width);
+    const y=canvas.height-1-Math.floor((event.clientY-rect.top)*canvas.height/rect.height);
+    if(x<0||y<0||x>=canvas.width||y>=canvas.height)return -1;
+    render(true);
+    gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+    render();
+    return pixels[3] ? Number(pixels[1]>pixels[0]) : -1;
+  }
+  function highlight(side){
+    if(hover===side)return;
+    hover=side;
+    links.forEach((link,i)=>link.classList.toggle('active',i===side));
+    canvas.style.cursor=side<0?'grab':'pointer';
+    redraw();
+  }
+  function rotate(dx,dy){
+    yaw+=dx;
+    pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy));
+    redraw();
+  }
+  canvas.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0)return;
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,travel:0};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove',event=>{
+    if(!pointer||pointer.id!==event.pointerId)return;
+    const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
+    pointer.travel+=Math.hypot(dx,dy);
+    pointer.x=event.clientX;pointer.y=event.clientY;
+    if(pointer.travel>5){canvas.classList.add('dragging');rotate(dx*.009,dy*.009);}
+  });
+  canvas.addEventListener('pointerup',event=>{
+    if(pointer?.id!==event.pointerId)return;
+    if(pointer.travel<=5){
+      const side=pick(event);
+      if(side>=0)links[side].click();
+    }
+    pointer=null;canvas.classList.remove('dragging');
+  });
+  canvas.addEventListener('lostpointercapture',()=>{pointer=null;canvas.classList.remove('dragging');});
+  canvas.addEventListener('keydown',event=>{
+    const movement={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[event.key];
+    if(movement){event.preventDefault();rotate(...movement);}
+  });
+  links.forEach((link,i)=>{
+    link.addEventListener('pointerenter',()=>highlight(i));
+    link.addEventListener('pointerleave',()=>highlight(-1));
+    link.addEventListener('focus',()=>highlight(i));
+    link.addEventListener('blur',()=>highlight(-1));
+  });
+  controls.querySelector('button').addEventListener('click',()=>{
+    yaw=initialYaw;pitch=initialPitch;redraw();
+  });
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();canvas.hidden=true;controls.hidden=true;fallback.hidden=false;
+  });
+  canvas.addEventListener('webglcontextrestored',()=>location.reload(),{once:true});
+  canvas.hidden=false;controls.hidden=false;fallback.hidden=true;
+  new ResizeObserver(redraw).observe(canvas);
+  redraw();
+}
+try {start();} catch(error){console.error(error);}
+</script>
 </body>
 </html>
