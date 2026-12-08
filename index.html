@@ -163,7 +163,7 @@ function start() {
           vertexRandom(vec3(72.1, 27.7, 39.6)) - .5,
           vertexRandom(vec3(61.3, 43.9, 14.7)) - .5
         );
-        float spread = (1. - pow(1. - scatter, 2.)) * (.45 + 1.05 * speed);
+        float spread = scatter * (1.35 - .35 * scatter) * (.45 + 1.05 * speed);
         vec3 displacement = position * .85 + drift * 2.9;
         vec3 q=rotation*(position + displacement * spread);
         n=rotation*normalize(normal);
@@ -231,7 +231,7 @@ function start() {
   let pitch=initialPitch,yaw=initialYaw,hover=-1,frame=0,pointer,zoom=1;
   const pixels=new Uint8Array(4);
   let hoverEvent, burst;
-  const burstDuration = 900;
+  const burstDuration = 1350;
   function render(picking=false, progress=0){
     const dpr=Math.min(window.devicePixelRatio||1,2);
     const width=Math.max(1,Math.round(canvas.clientWidth*dpr)),height=Math.max(1,Math.round(canvas.clientHeight*dpr));
