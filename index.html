@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Romina M. | Analytical &amp; Creative Life</title>
 <meta name="description" content="Romina M.’s robotics research, writing, and creative work.">
+<script type="module" src="paper-sculpture.js"></script>
 <style>
   :root {
     color-scheme: light;
@@ -64,12 +65,32 @@
     .analytical::after { left: 0; }
     .creative::after { right: 0; }
   }
+  .sculpture-controls { display: flex; align-items: center; gap: .75rem; font: .76rem/1.4 system-ui, sans-serif; }
+  .sculpture-controls button { border: 1px solid #55403780; background: transparent; color: inherit; padding: .45rem .65rem; cursor: pointer; }
+  .sculpture-controls button[aria-pressed="true"] { background: #251e1b; color: #fff; }
+  .sculpture { display: none; position: absolute; top: 0; left: 20%; width: 60%; height: 100%; z-index: 1; cursor: grab; touch-action: none; }
+  .sculpture:active { cursor: grabbing; }
+  .show-sculpture .sculpture { display: block; }
+  .show-sculpture img { visibility: hidden; }
+  .show-sculpture .choice { width: 20%; }
+  @media (max-width: 760px) {
+    .sculpture { left: 0; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+    .show-sculpture .choice { width: auto; }
+    .show-sculpture .choice::after { display: none; }
+    .sculpture-controls { flex-direction: column; align-items: end; gap: .25rem; }
+  }
   @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
 </style>
 </head>
 <body>
 <main>
-  <header><h1>Romina M.</h1></header>
+  <header>
+    <h1>Romina M.</h1>
+    <div class="sculpture-controls">
+      <span id="sculpture-status" role="status"></span>
+      <button type="button" id="sculpture-toggle" aria-pressed="false" hidden>Explore in 3D</button>
+    </div>
+  </header>
   <figure class="frame">
     <img src="brain-paper-study.jpg" width="1536" height="1024" fetchpriority="high" alt="Layered cobalt folds and a sweeping coral ribbon form two abstract hemispheres.">
     <a class="choice analytical" href="research.html">
