@@ -4,23 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stuttgart | Romina Mir</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editorial.css">
+<script defer src="journal.js"></script>
 </head>
 <body class="city">
 <header><a href="index.html">Romina Mir</a><nav aria-label="Explore the site"><a href="research.html">Left Brain</a><a href="creative.html">Right Brain</a></nav></header>
-<main class="wrap">
-  <section class="page-intro">
-    <a href="travel.html#travel">← Back to the travel map</a>
-    <h1>Stuttgart</h1><p>Germany</p>
+<main class="wrap" data-journal="photos/stuttgart/">
+  <section class="journal-cover">
+    <div class="journal-title"><p class="label">Germany</p><h1>Stuttgart</h1></div>
   </section>
-  <div class="feature">
-    <figure class="placeholder"><figcaption class="label">Cover photo</figcaption></figure>
-    <div><h2>About</h2><p>Stuttgart&#x27;s center sits in a basin framed by hills and vineyards.</p></div>
-  </div>
-  <h2>Travel journal</h2>
-  <div class="grid"><article class="card"><h3>Story</h3><p>Story and photos coming soon.</p></article></div>
-  <h2>Photo journal</h2>
-  <div class="grid"><figure class="placeholder"><figcaption class="label">Photo one</figcaption></figure><figure class="placeholder"><figcaption class="label">Photo two</figcaption></figure><figure class="placeholder"><figcaption class="label">Photo three</figcaption></figure></div>
+  <nav class="journal-nav" aria-label="On this page">
+    <a href="travel.html#travel">← Back to the travel map</a>
+    <a href="#about">About</a>
+    <a href="#stories">Stories</a>
+    <a href="#photos">Photos</a>
+  </nav>
+  <section class="journal-section" id="about"><h2>About</h2><p>Stuttgart&#x27;s center sits in a basin framed by hills and vineyards.</p></section>
+  <section class="journal-section" id="stories">
+    <h2>Travel journal</h2>
+    <div class="journal-stories"><article><h3>Story</h3><p>Story and photos coming soon.</p></article></div>
+  </section>
+  <section class="journal-section" id="photos">
+    <h2>Photo journal</h2>
+    <div class="journal-gallery">
+      <figure class="placeholder"><figcaption class="label">Photo one</figcaption></figure>
+      <figure class="placeholder"><figcaption class="label">Photo two</figcaption></figure>
+      <figure class="placeholder"><figcaption class="label">Photo three</figcaption></figure>
+    </div>
+  </section>
 </main>
 <footer><span>Romina Mir</span><a href="travel.html#travel">All travels ↑</a></footer>
 </body>

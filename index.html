@@ -4,28 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two Sides | Romina Mir</title>
-<link rel="stylesheet" href="site-v2.css">
+<link rel="stylesheet" href="editorial.css">
+<script defer src="brain.js"></script>
 </head>
 <body class="home">
 <header><a href="index.html">Romina Mir</a><nav aria-label="Explore the site"><a href="research.html">Left Brain</a><a href="creative.html">Right Brain</a></nav></header>
-<main>
-  <section class="intro">
+<main class="brain-home">
+  <section class="brain-intro">
     <h1>Two <em>sides.</em></h1>
-    <p>Robotics research and a life in travel, music, cooking, and painting.</p>
+    <p>Choose a side of the brain to explore.</p>
   </section>
-  <div class="choices">
-    <a class="choice left" href="research.html">
-      <span class="label">Left Brain</span>
-      <h2>Research</h2>
-      <p>Robotics, semantic reasoning, and the work behind them.</p>
-      <span class="action">Explore research →</span>
-    </a>
-    <a class="choice right" href="creative.html">
-      <span class="label">Right Brain</span>
+  <div class="brain" role="group" aria-label="Choose a side">
+    <button type="button" data-side="left" aria-pressed="false" aria-controls="left-preview">
+      <canvas width="300" height="480" data-art="left" aria-hidden="true"></canvas><span>Left Brain</span>
+    </button>
+    <button type="button" data-side="right" aria-pressed="false" aria-controls="right-preview">
+      <canvas width="300" height="480" data-art="right" aria-hidden="true"></canvas><span>Right Brain</span>
+    </button>
+  </div>
+  <div class="brain-previews" aria-live="polite">
+    <section data-preview="left" id="left-preview">
+      <h2>Research &amp; writing</h2>
+      <p>Robotics, dexterous manipulation, essays, and publications.</p>
+      <a class="action" href="research.html">Enter Left Brain →</a>
+    </section>
+    <section data-preview="right" id="right-preview">
       <h2>Creative life</h2>
       <p>Travel journals, Naser in the House, cooking, and painting.</p>
-      <span class="action">Explore creative life →</span>
-    </a>
+      <a class="action" href="creative.html">Enter Right Brain →</a>
+    </section>
   </div>
 </main>
 <footer><span>Romina Mir</span><a href="index.html">Home ↑</a></footer>
