@@ -17,6 +17,7 @@
     .atlas-selection button{font:inherit;padding:.55rem .9rem;border:1px solid var(--rose);border-radius:2rem;background:transparent;color:var(--clay);cursor:pointer}
     #travel-map{border-radius:.8rem;overflow:hidden}
     .travel[data-country-selected] #travel-map{border-top:0;border-radius:0 0 .8rem .8rem}
+    .travel:has(#travel-map:not([hidden])):not([data-country-selected]) .destination-groups{display:none}
     .travel[data-country-selected] .destination-groups{display:block;margin-top:1rem}
     .travel[data-country-selected] .destination-group{padding-top:0;border:0}
     .travel[data-country-selected] .destination-group h3{display:none}
@@ -30,12 +31,6 @@
 <header><a href="index.html">Romina M.</a><nav aria-label="Explore the site"><a href="research.html">Left Brain</a><a href="creative.html" aria-current="page">Right Brain</a></nav></header>
 <main class="wrap">
   <section class="page-intro"><a href="creative.html">← Creative life</a><h1>Travels</h1></section>
-  <nav class="creative-tracks" aria-label="Creative tracks">
-  <a href="travel.html" aria-current="page">Travels</a>
-  <a href="music.html">Music</a>
-  <a href="cooking.html">Cooking</a>
-  <a href="painting.html">Painting</a>
-</nav>
   <section id="travel" class="travel" aria-label="Travel map and journals">
     <p id="atlas-intro">Choose a country, then pick a destination to open its journal and photos.</p>
     <div class="atlas-controls">
