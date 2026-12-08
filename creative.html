@@ -6,9 +6,12 @@
 <title>Creative Life | Romina M.</title>
 <link rel="stylesheet" href="site-cobalt-rose.css">
 <style>
-  .track-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .track-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .track-card{position:relative}
   .track-card h2 a::after{content:"";position:absolute;inset:0}
+  .track-card-music{grid-column:span 2;min-height:12rem}
+  .track-card-compact{align-self:start;padding:clamp(.9rem,2vw,1.5rem)}
+  .track-card-compact h2{font-size:clamp(1.1rem,2.4vw,1.8rem);margin:0}
   .track-card-featured{
     grid-column:1/-1;
     display:flex;
@@ -18,7 +21,7 @@
     background:radial-gradient(ellipse at 90% 0%,#e7cade 0%,transparent 68%),var(--rose-tint);
   }
   .track-card-featured h2{font-size:clamp(3.3rem,9vw,7rem)}
-  @media(max-width:620px){.track-grid{grid-template-columns:1fr}}
+  @media(max-width:700px){.track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body class="studio">
@@ -30,17 +33,15 @@
       <h2><a href="travel.html">Travels →</a></h2>
       <p>A map of the places I’ve visited, with city journals and photo galleries.</p>
     </article>
-    <article class="track-card" id="music">
+    <article class="track-card track-card-music" id="music">
       <h2><a href="music.html">Music →</a></h2>
       <p>Naser in the House, recordings, and mixes.</p>
     </article>
-    <article class="track-card" id="cooking">
+    <article class="track-card track-card-compact" id="cooking">
       <h2><a href="cooking.html">Cooking →</a></h2>
-      <p>Recipes and photos from the kitchen.</p>
     </article>
-    <article class="track-card" id="painting">
+    <article class="track-card track-card-compact" id="painting">
       <h2><a href="painting.html">Painting →</a></h2>
-      <p>Finished paintings and works in progress.</p>
     </article>
   </div>
 </main>
