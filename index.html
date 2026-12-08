@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Romina Mir | Research &amp; Creative Life</title>
 <meta name="description" content="Romina Mir’s robotics research, writing, and creative work.">
-<link rel="stylesheet" href="sculpture.css">
-<script type="module" src="sculpture.js"></script>
+<link rel="stylesheet" href="hemispheres.css">
+<script type="module" src="hemispheres.js"></script>
 </head>
 <body>
 <header class="sitebar"><a href="index.html">Romina Mir</a><span>Robotics researcher</span></header>
@@ -14,17 +14,21 @@
   <section class="stage" aria-labelledby="name">
     <h1 id="name">Romina <em>Mir</em></h1>
     <div class="object" id="object">
+      <button class="brain-note note-left" type="button" data-select="left" aria-pressed="false" hidden>
+        <span>Left brain</span><small>Research</small><i aria-hidden="true"></i>
+      </button>
+      <button class="brain-note note-right" type="button" data-select="right" aria-pressed="false" hidden>
+        <span>Right brain</span><small>Creative life</small><i aria-hidden="true"></i>
+      </button>
       <p class="object-help" id="object-help" hidden>Drag to rotate · Select a hemisphere</p>
     </div>
     <div class="sections" aria-label="Explore the site">
       <section class="section research" data-section="left">
-        <button type="button" data-select="left" aria-pressed="false" hidden>Left hemisphere</button>
         <h2>Research</h2>
         <p>Robotics, writing, and publications.</p>
         <a href="research.html">Explore research <span aria-hidden="true">↗</span></a>
       </section>
       <section class="section creative" data-section="right">
-        <button type="button" data-select="right" aria-pressed="false" hidden>Right hemisphere</button>
         <h2>Creative life</h2>
         <p>Travel, music, cooking, and painting.</p>
         <a href="creative.html">Explore creative life <span aria-hidden="true">↗</span></a>
