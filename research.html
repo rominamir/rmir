@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research | Romina M.</title>
+<title>Analytical Life | Romina M.</title>
 <link rel="stylesheet" href="editorial-cobalt-rose.css">
 <style>
   .news-timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -14,6 +14,12 @@
   .news-entry h3 a:is(:hover,:focus-visible){text-decoration-color:currentColor}
   .news-entry p{margin:.45rem 0 0;max-width:62ch}
   @media(max-width:580px){.news-entry{grid-template-columns:1fr;gap:.7rem}}
+  #publications h2{font-size:clamp(1.9rem,4vw,3.4rem)}
+  .publication-timeline .news-entry{grid-template-columns:4.5rem minmax(0,1fr);gap:1rem;padding:1rem 0}
+  .publication-timeline .news-entry h3{font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.3;letter-spacing:-.02em}
+  .publication-timeline .news-entry p{font-size:.84rem;margin-top:.25rem}
+  .publication-timeline .news-entry time{font-size:.69rem}
+  @media(max-width:580px){.publication-timeline .news-entry{grid-template-columns:1fr;gap:.45rem}}
 </style>
 </head>
 <body class="research">
@@ -21,7 +27,7 @@
 <main class="wrap">
   <section class="page-intro">
     <span class="label">Left Brain</span>
-    <h1>Research</h1>
+    <h1>Analytical Life</h1>
     <p>I’m Romina M., a CBI fellow at the Carnegie Bosch Institute. I study how robots develop dexterous manipulation skills through practice, sensing, and human demonstrations. That work informs my current research in embodied AI, where I explore how a robot’s body and interactions with the world shape what it can learn.</p>
     <div class="inline-links">
       <a href="https://www.linkedin.com/in/rmir/">LinkedIn ↗</a>
@@ -74,13 +80,42 @@
   </section>
   <section class="research-section" id="publications">
     <h2>Selected publications</h2>
-    <ul class="paper-list">
-      <li><a href="https://arxiv.org/abs/2610.12046">SkillWeave: Weaving Heterogeneous Demonstrations into Long-Horizon Manipulation Skills ↗</a><p>arXiv preprint · 2026</p></li>
-      <li><a href="https://doi.org/10.1126/sciadv.adp8407">Curriculum is more influential than haptic feedback when learning object manipulation ↗</a><p>Science Advances · 2025</p></li>
-      <li><strong>Curriculum Learning Influences the Emergence of Different Learning Trends</strong><p>IEEE-RAS Humanoids · 2024</p></li>
-      <li><strong>Active sensing in a bioinspired hand as an enabler of implicit curriculum learning for manipulation</strong><p>Adaptive Motion of Animals and Machines · 2021</p></li>
-      <li><strong>The utility of tactile force to autonomous learning of in-hand manipulation is task-dependent</strong><p>2020</p></li>
-    </ul>
+    <ol class="news-timeline publication-timeline">
+      <li class="news-entry">
+        <time class="label" datetime="2026">2026</time>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2610.12046">SkillWeave: Weaving Heterogeneous Demonstrations into Long-Horizon Manipulation Skills ↗</a></h3>
+          <p>arXiv preprint</p>
+        </div>
+      </li>
+      <li class="news-entry">
+        <time class="label" datetime="2025">2025</time>
+        <div>
+          <h3><a href="https://doi.org/10.1126/sciadv.adp8407">Curriculum is more influential than haptic feedback when learning object manipulation ↗</a></h3>
+          <p>Science Advances</p>
+        </div>
+      </li>
+      <li class="news-entry">
+        <time class="label" datetime="2024">2024</time>
+        <div>
+          <h3>Curriculum Learning Influences the Emergence of Different Learning Trends</h3>
+          <p>IEEE-RAS Humanoids</p>
+        </div>
+      </li>
+      <li class="news-entry">
+        <time class="label" datetime="2021">2021</time>
+        <div>
+          <h3>Active sensing in a bioinspired hand as an enabler of implicit curriculum learning for manipulation</h3>
+          <p>Adaptive Motion of Animals and Machines</p>
+        </div>
+      </li>
+      <li class="news-entry">
+        <time class="label" datetime="2020">2020</time>
+        <div>
+          <h3>The utility of tactile force to autonomous learning of in-hand manipulation is task-dependent</h3>
+        </div>
+      </li>
+    </ol>
   </section>
 </main>
 <footer><span>Romina M.</span><a href="index.html">Home ↑</a></footer>

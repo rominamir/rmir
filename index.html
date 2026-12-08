@@ -3,34 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Romina M. | Research &amp; Creative Life</title>
+<title>Romina M. | Analytical &amp; Creative Life</title>
 <meta name="description" content="Romina M.’s robotics research, writing, and creative work.">
-<link rel="stylesheet" href="brain-gallery.css">
-<script type="module" src="brain-gallery.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    background: #f2e8de;
+    color: #251e1b;
+    font-family: Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 3rem, 90rem); margin-inline: auto; }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.2rem .85rem;
+    border-bottom: 1px solid #55403755;
+  }
+  h1 { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.6rem); font-weight: 400; letter-spacing: -.055em; }
+  .frame { position: relative; margin: 0; }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .choice {
+    position: absolute;
+    inset-block: 0;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+    text-decoration: none;
+    padding-inline: 3%;
+  }
+  .analytical { left: 0; --ink: #182765; }
+  .creative { right: 0; justify-content: end; --ink: #762d28; }
+  .label { display: grid; gap: .65rem; }
+  .side { font: 600 .66rem/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .19em; }
+  .name { font-size: clamp(1.4rem, 3vw, 3.1rem); line-height: 1; letter-spacing: -.055em; }
+  .arrow { display: inline-block; font: 400 .55em/1 system-ui, sans-serif; vertical-align: .25em; transition: transform .2s ease; }
+  .choice:is(:hover, :focus-visible) .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .choice:is(:hover, :focus-visible) .arrow { transform: translate(.15em, -.15em); }
+  .choice:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  @media (min-width: 761px) {
+    .frame img { max-width: min(100%, calc((100svh - 5rem) * 1.5)); margin-inline: auto; }
+    .name { font-size: clamp(1.35rem, min(3vw, 5vh), 3.1rem); }
+  }
+  @media (max-width: 760px) {
+    main { width: min(100% - 1.5rem, 40rem); }
+    .frame { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .frame img { grid-column: 1 / -1; }
+    .choice { position: static; width: auto; padding: 1rem .5rem; border-top: 1px solid #55403755; }
+    .creative { border-left: 1px solid #55403755; }
+    .choice::after { content: ""; position: absolute; top: 0; width: 50%; aspect-ratio: 3 / 4; }
+    .analytical::after { left: 0; }
+    .creative::after { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+</style>
 </head>
 <body>
-<main class="front">
-  <section class="stage" aria-labelledby="brain-heading">
-    <h1 id="brain-heading" class="sr-only">Explore the interactive brain</h1>
-    <div class="object" id="object">
-      <button class="brain-note note-left" type="button" data-select="left" aria-pressed="false" hidden>
-        <span>Left brain</span><small>Research</small><i aria-hidden="true"></i>
-      </button>
-      <button class="brain-note note-right" type="button" data-select="right" aria-pressed="false" hidden>
-        <span>Right brain</span><small>Creative life</small><i aria-hidden="true"></i>
-      </button>
-      <p class="object-help" id="object-help" hidden>Drag to rotate · Select a hemisphere</p>
-    </div>
-    <div class="sections" aria-label="Explore the site">
-      <section class="section research" data-section="left">
-        <a href="research.html">Explore research <span aria-hidden="true">↗</span></a>
-      </section>
-      <section class="section creative" data-section="right">
-        <a href="creative.html">Explore creative life <span aria-hidden="true">↗</span></a>
-      </section>
-    </div>
-    <p class="sr-only" role="status" id="selection"></p>
-  </section>
+<main>
+  <header><h1>Romina M.</h1></header>
+  <figure class="frame">
+    <img src="brain-ceramic.jpg" width="1536" height="1024" fetchpriority="high" alt="A glazed ceramic brain sculpture with cobalt and coral hemispheres.">
+    <a class="choice analytical" href="research.html">
+      <span class="label"><span class="side">Left Brain</span><span class="name">Analytical Life <span class="arrow" aria-hidden="true">↗</span></span></span>
+    </a>
+    <a class="choice creative" href="creative.html">
+      <span class="label"><span class="side">Right Brain</span><span class="name">Creative Life <span class="arrow" aria-hidden="true">↗</span></span></span>
+    </a>
+  </figure>
 </main>
 </body>
 </html>
