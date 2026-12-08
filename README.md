@@ -1,4 +1,4 @@
-# Two Sides — Romina Mir
+# Two Sides — Romina M.
 
 Open `index.html` to preview. The site uses plain HTML and CSS and works from a GitHub Pages project subdirectory.
 
