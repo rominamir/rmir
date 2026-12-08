@@ -4,55 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Romina M. — Analytical & Creative Life</title>
-<meta name="description" content="Explore the analytical and creative work of Romina M. through an interactive brain sculpture.">
+<meta name="description" content="Explore the analytical and creative work of Romina M. through an interactive 3D brain.">
 <style>
-:root{color-scheme:dark;--paper:#ece5d9;--muted:#aba198;--line:#ffffff29;--warm:#e4ad86;--cool:#abbce1}
-*{box-sizing:border-box}body{margin:0;background:#121318;color:var(--paper);font:15px/1.5 system-ui,sans-serif}
-main{max-width:1760px;margin:auto;padding:0 clamp(22px,5vw,84px)}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:20px 0}
-header{border-bottom:1px solid var(--line)}header strong{font-weight:550;font-size:19px;letter-spacing:-.03em}
-.meta{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
-.intro{text-align:center;padding:clamp(30px,6vh,72px) 0 0}
-h1{font:400 clamp(50px,8vw,124px)/.95 Georgia,serif;letter-spacing:-.075em;margin:0}
-.intro p{color:var(--muted);margin:16px 0 0}
-.stage{position:relative;height:clamp(300px,52vh,660px);isolation:isolate;margin:0 auto;max-width:1080px;display:grid;place-items:center}
-.stage::before{content:'';position:absolute;inset:8% 0;z-index:-1;background:radial-gradient(ellipse at 37% 50%,#42516b3b,transparent 46%),radial-gradient(ellipse at 64% 55%,#9c5f3e30,transparent 48%);pointer-events:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px}
-canvas.dragging{cursor:grabbing!important}
-.controls{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap}
-button{color:var(--paper);background:#121318;border:1px solid var(--line);border-radius:50%;height:36px;width:36px;font-size:19px;cursor:pointer}
-button:hover{background:#2a292f}
-nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-nav a{text-decoration:none;color:inherit;padding:20px clamp(12px,3vw,42px);display:grid;grid-template-columns:1fr auto;align-items:end;transition:background .2s ease}
-nav a + a{border-left:1px solid var(--line)}
-nav a:hover,nav a:focus-visible,nav a.active{background:#ffffff0b}
-nav small{grid-column:1/-1;color:var(--cool)}nav a+a small{color:var(--warm)}
-nav strong{font:400 clamp(24px,4vw,54px)/1.12 Georgia,serif;letter-spacing:-.055em;margin-top:5px}
-nav span{font-size:clamp(15px,2.5vw,28px);margin-left:8px}
-:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
-.fallback{color:var(--muted);text-align:center}
-[hidden]{display:none!important}
-@media(max-width:560px){.stage{height:clamp(270px,44vh,430px)}.controls{bottom:10px}.intro{padding-top:38px}header,footer{padding:15px 0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root {
+  color-scheme: dark;
+  --background: #101117;
+  --text: #f1ede7;
+  --muted: #b5b3bf;
+  --line: #ffffff25;
+  --cool: #c1c9fa;
+  --warm: #f2b49e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1600px; margin: auto; padding: 0 clamp(20px, 5vw, 84px); }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 21px 0; border-bottom: 1px solid var(--line); }
+header strong { font-size: 17px; font-weight: 550; }
+.meta { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero { position: relative; min-height: min(690px, 76svh); display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2.2fr); align-items: center; }
+.intro { position: relative; z-index: 1; pointer-events: none; }
+h1 { font: 400 clamp(60px, 7.6vw, 124px)/.86 Georgia, serif; letter-spacing: -.085em; margin: 0; }
+.intro p { color: var(--muted); margin: 23px 0 0; max-width: 24ch; }
+.stage { position: relative; isolation: isolate; margin: 0; height: min(690px, 76svh); display: grid; place-items: center; }
+.stage::before { content: ''; position: absolute; inset: 8% -3%; z-index: -1; background: radial-gradient(ellipse at 36% 49%, #6478bc30, transparent 49%), radial-gradient(ellipse at 68% 55%, #c67b6425, transparent 49%); pointer-events: none; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+canvas.dragging { cursor: grabbing !important; }
+.controls { position: absolute; bottom: 18px; display: flex; align-items: center; gap: 12px; }
+button { color: var(--text); background: var(--background); border: 1px solid var(--line); border-radius: 50%; height: 38px; width: 38px; font-size: 20px; cursor: pointer; }
+button:hover { background: #282733; }
+nav { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); margin-bottom: 24px; }
+nav a { --accent: var(--cool); color: inherit; text-decoration: none; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 17px clamp(12px, 3vw, 32px); transition: background .2s ease; }
+nav a + a { --accent: var(--warm); border-left: 1px solid var(--line); }
+nav a:hover, nav a:focus-visible, nav a.active { background: #ffffff0e; }
+nav small { grid-column: 1 / -1; color: var(--accent) !important; }
+nav strong { font: 400 clamp(22px, 3vw, 42px)/1.1 Georgia, serif; letter-spacing: -.045em; margin-top: 4px; }
+nav span { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--cool); outline-offset: 3px; }
+.fallback { color: var(--muted); text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .hero { display: block; min-height: 0; }
+  .intro { padding-top: 32px; }
+  h1 { font-size: clamp(49px, 10vw, 76px); }
+  .intro p { max-width: none; margin-top: 14px; }
+  .stage { height: clamp(300px, 53svh, 520px); }
+  .controls { bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
 <header><strong>Romina M.</strong><span class="meta">Portfolio</span></header>
-<section class="intro" aria-labelledby="title">
-<h1 id="title">Two ways of thinking.</h1>
-<p>Explore my analytical and creative work.</p>
+<section class="hero" aria-labelledby="title">
+  <div class="intro">
+    <h1 id="title">Two ways<br>of thinking.</h1>
+    <p>Explore my analytical and creative work.</p>
+  </div>
+  <figure class="stage" aria-label="Interactive 3D brain">
+    <canvas hidden tabindex="0" aria-label="3D brain. Use arrow keys to rotate and plus or minus to zoom. Use the portfolio links to open either section."></canvas>
+    <p class="fallback">Choose a hemisphere below to explore.</p>
+    <div class="controls" hidden>
+      <span class="meta">Drag to rotate · Select a side</span>
+      <button type="button" aria-label="Reset view" title="Reset view">↺</button>
+    </div>
+  </figure>
 </section>
-<figure class="stage" aria-label="Interactive sculpture of the two cerebral hemispheres">
-<canvas hidden tabindex="0" aria-label="Brain sculpture. Use arrow keys to rotate. The links below open each portfolio section."></canvas>
-<p class="fallback">Choose a hemisphere below to explore.</p>
-<div class="controls" hidden><span class="meta">Drag to rotate · Select a side</span><button type="button" aria-label="Reset view" title="Reset view">↺</button></div>
-</figure>
 <nav aria-label="Portfolio sections">
-<a href="https://rominamir.github.io/rmir/research.html"><small class="meta">Left hemisphere</small><strong>Analytical Life</strong><span aria-hidden="true">↗</span></a>
-<a href="https://rominamir.github.io/rmir/creative.html"><small class="meta">Right hemisphere</small><strong>Creative Life</strong><span aria-hidden="true">↗</span></a>
+  <a href="https://rominamir.github.io/rmir/research.html"><small class="meta">Left hemisphere</small><strong>Analytical Life</strong><span aria-hidden="true">↗</span></a>
+  <a href="https://rominamir.github.io/rmir/creative.html"><small class="meta">Right hemisphere</small><strong>Creative Life</strong><span aria-hidden="true">↗</span></a>
 </nav>
-<footer><span class="meta">Romina M.</span></footer>
 </main>
 <script>
 'use strict';
@@ -68,6 +89,7 @@ function makeMesh(side) {
   const segments = 112;
   const vertices = [];
   const indices = [];
+  
   for (let i = 0; i <= rings; i++) {
     const theta = .001 + (Math.PI - .002) * i / rings;
     const z = Math.cos(theta);
@@ -108,7 +130,7 @@ function makeMesh(side) {
     const a=indices[i]*3,b=indices[i+1]*3,c=indices[i+2]*3;
     const ux=vertices[b]-vertices[a],uy=vertices[b+1]-vertices[a+1],uz=vertices[b+2]-vertices[a+2];
     const vx=vertices[c]-vertices[a],vy=vertices[c+1]-vertices[a+1],vz=vertices[c+2]-vertices[a+2];
-    const nx=(uz*vy-uy*vz)*side,ny=(ux*vz-uz*vx)*side,nz=(uy*vx-ux*vy)*side;
+    const nx=(uy*vz-uz*vy)*side,ny=(uz*vx-ux*vz)*side,nz=(ux*vy-uy*vx)*side;
     for(const p of [a,b,c]) {normals[p]+=nx;normals[p+1]+=ny;normals[p+2]+=nz;}
   }
   return {vertices:new Float32Array(vertices),normals,indices:new Uint16Array(indices)};
@@ -122,28 +144,32 @@ function start() {
       attribute vec3 position, normal;
       uniform mat3 rotation;
       uniform vec2 scale;
+
       varying vec3 n,p;
       void main(){
         vec3 q=rotation*position;
         n=rotation*normalize(normal);
         p=position;
-        gl_Position=vec4(q.xy*scale,q.z*-.21,1.);
+        gl_Position=vec4(q.xy*scale,-q.z*.25,1.-q.z*.12);
       }
     `],
     [gl.FRAGMENT_SHADER,`
       precision mediump float;
       uniform vec3 pigment;
       uniform float selected;
+      uniform bool picking;
       varying vec3 n,p;
       void main(){
+        if(picking){gl_FragColor=vec4(pigment,1.);return;}
         vec3 N=normalize(n);
-        vec3 key=normalize(vec3(-.54,.79,1.));
-        float light=max(dot(N,key),0.);
-        float fill=max(dot(N,normalize(vec3(.9,-.3,.22))),0.);
-        float shine=pow(max(dot(N,normalize(key+vec3(0,0,1))),0.),23.);
-        float noise=fract(sin(dot(p,vec3(116.1,371.7,59.6)))*1941.7);
-        vec3 color=pigment*(.24+.70*light+.17*fill)+vec3(.95,.81,.71)*shine*.24;
-        color+= (noise-.5)*.022 + selected*.065;
+        vec3 key=normalize(vec3(-.4,.65,1.));
+        float diffuse=max(dot(N,key),0.);
+        float fill=max(dot(N,normalize(vec3(.8,-.3,.4))),0.);
+        float rim=pow(1.-abs(N.z),2.5);
+        float specular=pow(max(dot(N,normalize(key+vec3(0.,0.,1.))),0.),32.);
+        float grain=fract(sin(dot(p,vec3(116.1,371.7,59.6)))*1941.7)-.5;
+        vec3 color=pigment*(.21+.59*diffuse+.20*fill+selected*.19);
+        color+=pigment*rim*.30+vec3(.96,.88,1.)*specular*.36+grain*.019;
         gl_FragColor=vec4(color,1.);
       }
     `]
@@ -160,7 +186,7 @@ function start() {
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
   const position=gl.getAttribLocation(program,'position'), normal=gl.getAttribLocation(program,'normal');
-  const uniforms=Object.fromEntries(['rotation','scale','pigment','selected'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  const uniforms=Object.fromEntries(['rotation','scale','pigment','selected','picking'].map(name=>[name,gl.getUniformLocation(program,name)]));
   function buffer(target,data){
     const handle=gl.createBuffer();
     gl.bindBuffer(target,handle);
@@ -169,12 +195,18 @@ function start() {
   }
   const meshes=[-1,1].map(side=>{
     const mesh=makeMesh(side);
-    return {position:buffer(gl.ARRAY_BUFFER,mesh.vertices),normal:buffer(gl.ARRAY_BUFFER,mesh.normals),index:buffer(gl.ELEMENT_ARRAY_BUFFER,mesh.indices),count:mesh.indices.length};
+    return {
+      position:buffer(gl.ARRAY_BUFFER,mesh.vertices),
+      normal:buffer(gl.ARRAY_BUFFER,mesh.normals),
+      triangles:buffer(gl.ELEMENT_ARRAY_BUFFER,mesh.indices),
+      triangleCount:mesh.indices.length
+    };
   });
-  const pigments=[[.56,.65,.84],[.88,.56,.40]];
-  const initialPitch=1.19, initialYaw=-.12;
-  let pitch=initialPitch,yaw=initialYaw,hover=-1,frame=0,pointer;
+  const pigments=[[.55,.63,.98],[.94,.58,.48]];
+  const initialPitch=1.19, initialYaw=-.24;
+  let pitch=initialPitch,yaw=initialYaw,hover=-1,frame=0,pointer,zoom=1;
   const pixels=new Uint8Array(4);
+  let hoverEvent;
   function render(picking=false){
     const dpr=Math.min(window.devicePixelRatio||1,2);
     const width=Math.max(1,Math.round(canvas.clientWidth*dpr)),height=Math.max(1,Math.round(canvas.clientHeight*dpr));
@@ -183,8 +215,9 @@ function start() {
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
     gl.uniformMatrix3fv(uniforms.rotation,false,[cy,sp*sy,-cp*sy,0,cp,sp,sy,-sp*cy,cp*cy]);
-    const size=Math.min(width*.39,height*.69);
+    const size=Math.min(width*.79,height*.69)*zoom;
     gl.uniform2f(uniforms.scale,size/width,size/height);
+    gl.uniform1i(uniforms.picking,Number(picking));
     meshes.forEach((mesh,i)=>{
       for(const [handle,attribute] of [[mesh.position,position],[mesh.normal,normal]]){
         gl.bindBuffer(gl.ARRAY_BUFFER,handle);
@@ -193,12 +226,21 @@ function start() {
       }
       gl.uniform3fv(uniforms.pigment,picking ? (i===0?[1,0,0]:[0,1,0]) : pigments[i]);
       gl.uniform1f(uniforms.selected,Number(i===hover&&!picking));
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.index);
-      gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.triangles);
+      gl.drawElements(gl.TRIANGLES,mesh.triangleCount,gl.UNSIGNED_SHORT,0);
     });
   }
   function redraw(){
-    if (!frame) frame=requestAnimationFrame(()=>{frame=0;render();});
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (hoverEvent) {
+        const event = hoverEvent;
+        hoverEvent = undefined;
+        highlight(pick(event));
+      }
+      render();
+    });
   }
   function pick(event){
     const rect=canvas.getBoundingClientRect();
@@ -207,7 +249,6 @@ function start() {
     if(x<0||y<0||x>=canvas.width||y>=canvas.height)return -1;
     render(true);
     gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
-    render();
     return pixels[3] ? Number(pixels[1]>pixels[0]) : -1;
   }
   function highlight(side){
@@ -228,7 +269,12 @@ function start() {
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove',event=>{
-    if(!pointer||pointer.id!==event.pointerId)return;
+    if (!pointer) {
+      if (event.pointerType === 'mouse') hoverEvent = event;
+      redraw();
+      return;
+    }
+    if (pointer.id !== event.pointerId) return;
     const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
     pointer.travel+=Math.hypot(dx,dy);
     pointer.x=event.clientX;pointer.y=event.clientY;
@@ -241,11 +287,22 @@ function start() {
       if(side>=0)links[side].click();
     }
     pointer=null;canvas.classList.remove('dragging');
+    redraw();
+  });
+  canvas.addEventListener('pointerleave', () => {
+    hoverEvent = undefined;
+    highlight(-1);
+    redraw();
   });
   canvas.addEventListener('lostpointercapture',()=>{pointer=null;canvas.classList.remove('dragging');});
   canvas.addEventListener('keydown',event=>{
     const movement={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[event.key];
     if(movement){event.preventDefault();rotate(...movement);}
+    if (event.key === '+' || event.key === '=' || event.key === '-') {
+      event.preventDefault();
+      zoom = Math.max(.65, Math.min(1.25, zoom + (event.key === '-' ? -.1 : .1)));
+      redraw();
+    }
   });
   links.forEach((link,i)=>{
     link.addEventListener('pointerenter',()=>highlight(i));
@@ -254,7 +311,7 @@ function start() {
     link.addEventListener('blur',()=>highlight(-1));
   });
   controls.querySelector('button').addEventListener('click',()=>{
-    yaw=initialYaw;pitch=initialPitch;redraw();
+    yaw=initialYaw;pitch=initialPitch;zoom=1;redraw();
   });
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();canvas.hidden=true;controls.hidden=true;fallback.hidden=false;
