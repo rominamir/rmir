@@ -61,11 +61,11 @@ nav span { color: var(--accent); }
     <h1 id="title">Two ways<br>of thinking.</h1>
     <p>Explore my analytical and creative work.</p>
   </div>
-  <figure class="stage" aria-label="Interactive 3D brain">
-    <canvas hidden tabindex="0" aria-label="3D brain. Use arrow keys to rotate and plus or minus to zoom. Use the portfolio links to open either section."></canvas>
+  <figure class="stage" aria-label="Interactive 3D brain point cloud">
+    <canvas hidden tabindex="0" aria-label="3D brain point cloud. Use arrow keys to rotate and plus or minus to zoom. Use the portfolio links to open either section."></canvas>
     <p class="fallback">Choose a hemisphere below to explore.</p>
     <div class="controls" hidden>
-      <span class="meta">Drag to rotate · Select a side</span>
+      <span class="meta">Drag to rotate · Tap a side to scatter</span>
       <button type="button" aria-label="Reset view" title="Reset view">↺</button>
     </div>
   </figure>
@@ -89,7 +89,7 @@ function makeMesh(side) {
   const segments = 112;
   const vertices = [];
   const indices = [];
-  
+  const points = [];
   for (let i = 0; i <= rings; i++) {
     const theta = .001 + (Math.PI - .002) * i / rings;
     const z = Math.cos(theta);
@@ -109,7 +109,11 @@ function makeMesh(side) {
       const edgeFade = Math.min(1, lateral*16);
       const x = .085 + lateral*(.91 + height*edgeFade) + .014*Math.sin(z*12)*width;
       const y = vertical*(.69 + height) - .09*z + .06*z*z + .055*lateral*z;
+      const vertex = vertices.length / 3;
       vertices.push(side*x, y, z*(1.38 + height*.65));
+      // Thin the samples near the poles, where the mesh rows converge.
+      const sample = Math.sin((vertex + 1) * 127.1 + side) * 43758.5453;
+      if (sample - Math.floor(sample) < .57 * width) points.push(vertex);
       if (i < rings && j < segments) {
         const a = i*(segments+1)+j, b = a+segments+1;
         indices.push(a,b,a+1,b,b+1,a+1);
@@ -133,7 +137,7 @@ function makeMesh(side) {
     const nx=(uy*vz-uz*vy)*side,ny=(uz*vx-ux*vz)*side,nz=(ux*vy-uy*vx)*side;
     for(const p of [a,b,c]) {normals[p]+=nx;normals[p+1]+=ny;normals[p+2]+=nz;}
   }
-  return {vertices:new Float32Array(vertices),normals,indices:new Uint16Array(indices)};
+  return {vertices:new Float32Array(vertices),normals,indices:new Uint16Array(indices),points:new Uint16Array(points)};
 }
 
 function start() {
@@ -145,11 +149,26 @@ function start() {
       uniform mat3 rotation;
       uniform vec2 scale;
 
-      varying vec3 n,p;
+      uniform float scatter, dotSize;
+      varying mediump vec3 n;
+      varying mediump float sparkle, opacity;
+      float vertexRandom(vec3 seed) {
+        return fract(sin(dot(position, seed)) * 43758.5453);
+      }
       void main(){
-        vec3 q=rotation*position;
+        float speed = vertexRandom(vec3(19.1, 71.7, 83.3));
+        sparkle = vertexRandom(vec3(53.7, 17.3, 29.1));
+        vec3 drift = vec3(
+          vertexRandom(vec3(13.9, 89.1, 47.2)) - .5,
+          vertexRandom(vec3(72.1, 27.7, 39.6)) - .5,
+          vertexRandom(vec3(61.3, 43.9, 14.7)) - .5
+        );
+        float spread = (1. - pow(1. - scatter, 2.)) * (.45 + 1.05 * speed);
+        vec3 displacement = position * .85 + drift * 2.9;
+        vec3 q=rotation*(position + displacement * spread);
         n=rotation*normalize(normal);
-        p=position;
+        opacity = 1. - smoothstep(.38 + .25 * speed, 1., scatter);
+        gl_PointSize = dotSize * (.77 + .45 * sparkle) * (1. + .10 * q.z);
         gl_Position=vec4(q.xy*scale,-q.z*.25,1.-q.z*.12);
       }
     `],
@@ -158,19 +177,21 @@ function start() {
       uniform vec3 pigment;
       uniform float selected;
       uniform bool picking;
-      varying vec3 n,p;
+      varying mediump vec3 n;
+      varying mediump float sparkle, opacity;
       void main(){
         if(picking){gl_FragColor=vec4(pigment,1.);return;}
+        float radius = length(gl_PointCoord - .5);
+        if (radius >= .5) discard;
         vec3 N=normalize(n);
         vec3 key=normalize(vec3(-.32,.22,1.));
         float diffuse=max(dot(N,key),0.);
         float fill=max(dot(N,normalize(vec3(.8,-.3,.4))),0.);
         float rim=pow(1.-abs(N.z),2.5);
         float specular=pow(max(dot(N,normalize(key+vec3(0.,0.,1.))),0.),32.);
-        float grain=fract(sin(dot(p,vec3(116.1,371.7,59.6)))*1941.7)-.5;
-        vec3 color=pigment*(.39+.52*diffuse+.22*fill+selected*.19);
-        color+=pigment*rim*.30+vec3(.96,.88,1.)*specular*.36+grain*.019;
-        gl_FragColor=vec4(color,1.);
+        vec3 color=pigment*(.51+.46*diffuse+.16*fill+selected*.22+.22*sparkle);
+        color+=pigment*rim*.30+vec3(.96,.88,1.)*specular*.36;
+        gl_FragColor=vec4(color, opacity * (1. - smoothstep(.22, .5, radius)));
       }
     `]
   ];
@@ -185,8 +206,9 @@ function start() {
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const position=gl.getAttribLocation(program,'position'), normal=gl.getAttribLocation(program,'normal');
-  const uniforms=Object.fromEntries(['rotation','scale','pigment','selected','picking'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  const uniforms=Object.fromEntries(['rotation','scale','pigment','selected','picking','scatter','dotSize'].map(name=>[name,gl.getUniformLocation(program,name)]));
   function buffer(target,data){
     const handle=gl.createBuffer();
     gl.bindBuffer(target,handle);
@@ -199,15 +221,18 @@ function start() {
       position:buffer(gl.ARRAY_BUFFER,mesh.vertices),
       normal:buffer(gl.ARRAY_BUFFER,mesh.normals),
       triangles:buffer(gl.ELEMENT_ARRAY_BUFFER,mesh.indices),
-      triangleCount:mesh.indices.length
+      triangleCount:mesh.indices.length,
+      points:buffer(gl.ELEMENT_ARRAY_BUFFER,mesh.points),
+      pointCount:mesh.points.length
     };
   });
   const pigments=[[.55,.63,.98],[.94,.58,.48]];
   const initialPitch=1.06, initialYaw=-.12;
   let pitch=initialPitch,yaw=initialYaw,hover=-1,frame=0,pointer,zoom=1;
   const pixels=new Uint8Array(4);
-  let hoverEvent;
-  function render(picking=false){
+  let hoverEvent, burst;
+  const burstDuration = 900;
+  function render(picking=false, progress=0){
     const dpr=Math.min(window.devicePixelRatio||1,2);
     const width=Math.max(1,Math.round(canvas.clientWidth*dpr)),height=Math.max(1,Math.round(canvas.clientHeight*dpr));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
@@ -218,6 +243,9 @@ function start() {
     const size=Math.min(width*.79,height*.59)*zoom;
     gl.uniform2f(uniforms.scale,size/width,size/height);
     gl.uniform1i(uniforms.picking,Number(picking));
+    gl.uniform1f(uniforms.dotSize, Math.max(1.8 * dpr, Math.min(3.5 * dpr, size * .009)));
+    if (picking) gl.disable(gl.BLEND);
+    else gl.enable(gl.BLEND);
     meshes.forEach((mesh,i)=>{
       for(const [handle,attribute] of [[mesh.position,position],[mesh.normal,normal]]){
         gl.bindBuffer(gl.ARRAY_BUFFER,handle);
@@ -226,14 +254,27 @@ function start() {
       }
       gl.uniform3fv(uniforms.pigment,picking ? (i===0?[1,0,0]:[0,1,0]) : pigments[i]);
       gl.uniform1f(uniforms.selected,Number(i===hover&&!picking));
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.triangles);
-      gl.drawElements(gl.TRIANGLES,mesh.triangleCount,gl.UNSIGNED_SHORT,0);
+      gl.uniform1f(uniforms.scatter, burst?.side === i ? progress : 0);
+      // The triangles are used only in the offscreen picking pass.
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, picking ? mesh.triangles : mesh.points);
+      gl.drawElements(picking ? gl.TRIANGLES : gl.POINTS,
+        picking ? mesh.triangleCount : mesh.pointCount, gl.UNSIGNED_SHORT, 0);
     });
   }
   function redraw(){
     if (frame) return;
-    frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(now => {
       frame = 0;
+      if (burst) {
+        const progress = Math.min(1, (now - burst.start) / burstDuration);
+        render(false, progress);
+        if (progress < 1) redraw();
+        else if (!burst.navigating) {
+          burst.navigating = true;
+          links[burst.side].click();
+        }
+        return;
+      }
       if (hoverEvent) {
         const event = hoverEvent;
         hoverEvent = undefined;
@@ -264,11 +305,12 @@ function start() {
     redraw();
   }
   canvas.addEventListener('pointerdown',event=>{
-    if(!event.isPrimary||event.button!==0)return;
+    if(burst||!event.isPrimary||event.button!==0)return;
     pointer={id:event.pointerId,x:event.clientX,y:event.clientY,travel:0};
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove',event=>{
+    if (burst) return;
     if (!pointer) {
       if (event.pointerType === 'mouse') hoverEvent = event;
       redraw();
@@ -284,7 +326,14 @@ function start() {
     if(pointer?.id!==event.pointerId)return;
     if(pointer.travel<=5){
       const side=pick(event);
-      if(side>=0)links[side].click();
+      if (side >= 0) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) links[side].click();
+        else {
+          hoverEvent = undefined;
+          burst = {side, start: performance.now()};
+          highlight(side);
+        }
+      }
     }
     pointer=null;canvas.classList.remove('dragging');
     redraw();
@@ -296,6 +345,7 @@ function start() {
   });
   canvas.addEventListener('lostpointercapture',()=>{pointer=null;canvas.classList.remove('dragging');});
   canvas.addEventListener('keydown',event=>{
+    if (burst) return;
     const movement={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]}[event.key];
     if(movement){event.preventDefault();rotate(...movement);}
     if (event.key === '+' || event.key === '=' || event.key === '-') {
@@ -311,7 +361,15 @@ function start() {
     link.addEventListener('blur',()=>highlight(-1));
   });
   controls.querySelector('button').addEventListener('click',()=>{
+    burst = undefined;
+    highlight(-1);
     yaw=initialYaw;pitch=initialPitch;zoom=1;redraw();
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    burst = undefined;
+    highlight(-1);
+    redraw();
   });
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();canvas.hidden=true;controls.hidden=true;fallback.hidden=false;
